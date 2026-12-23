@@ -1,0 +1,182 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070810"><title>Travel Lights · Пины · 0 · А · Б</title>
+<style>
+@font-face{font-family:Manrope;src:url(manrope.woff2);font-weight:200 800;font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#06070c;color:#fafaff;font:600 14px Manrope,system-ui}main{max-width:510px;margin:auto;display:flex;flex-direction:column;height:100dvh;min-height:570px;padding-top:env(safe-area-inset-top);background:radial-gradient(ellipse at 50% 34%,#141727,transparent 58%)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{padding:10px 14px 0}button{font:inherit;color:#c2c4d2;border:0;background:none;cursor:pointer;min-height:42px;padding:0;touch-action:manipulation;border-radius:22px}button[aria-pressed=true]{color:white;background:#393946;box-shadow:inset 0 0 0 1px #ffffff18}.track{display:flex;padding:3px;border-radius:26px;background:#1a1b25;gap:2px}.track button{flex:1}header .track{flex:1;font-size:13px}#themes{flex:1.04}#variants button[aria-pressed=true]{background:#44385d;box-shadow:inset 0 0 0 1px #c19aff60}
+#sky{flex:1;min-height:0;container-type:size;display:grid;place-items:center}#earth{width:min(97cqw,99cqh);aspect-ratio:1;overflow:visible;filter:drop-shadow(0 0 16px #708aff20)}
+section{padding:15px 16px max(16px,env(safe-area-inset-bottom));background:linear-gradient(145deg,#191b26,#0e0f17 75%);border-radius:29px 29px 0 0;border-top:1px solid #ffffff16}b{font-size:18px;letter-spacing:-.4px}small{color:#c6a9ff;font-size:13px}#counts{width:53%;background:#0e1018}#shapes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}#shapes button{display:grid;justify-items:center;gap:4px;padding:9px 0;font-size:12px;background:#20212c;border-radius:18px}#shapes button[aria-pressed=true]{background:#363045;box-shadow:inset 0 0 0 1px #d3b3ff80}#shapes svg{width:30px;height:30px;overflow:visible}
+footer{padding-top:10px}#group{display:flex;align-items:center;gap:8px;color:white;background:none;box-shadow:none}i{width:37px;padding:3px;background:#3e404c;border-radius:16px}i:after{content:'';display:block;width:17px;height:17px;background:white;border-radius:50%}[aria-pressed=true] i{background:#9262e0}[aria-pressed=true] i:after{margin-left:auto}#sizes{background:#090b12}#info{font-size:14px;color:#b8bacd;text-align:center;padding:0}#info strong{color:#c9aeff}#readout{font-size:12px;color:#c8c9d4}
+@media(max-height:700px){section{padding-top:8px;padding-bottom:max(6px,env(safe-area-inset-bottom))}#shapes{margin:6px 0}#shapes button{padding:5px 0}footer{padding-top:3px}}@media(max-width:355px){header,section{padding-inline:8px}header .track,body{font-size:12px}b{font-size:16px}}
+#versions{background:#0b0c14}#versions [aria-pressed=true]{background:#47385f;color:#f5eeff}
+#matrix{color:#d2b8ff;font-size:14px;padding-inline:12px;background:#201e2e}#themes{max-width:205px}
+dialog{background:#151720;color:white;border:1px solid #ffffff20;border-radius:22px;padding:16px;width:min(95vw,430px)}dialog::backdrop{background:#000b}
+#grid>div,#grid button{width:100%;display:grid;grid-template-columns:1.15fr repeat(4,1fr);align-items:center;text-align:center;min-height:56px;font-size:clamp(11px,3vw,14px);border-radius:15px}#grid button[aria-pressed=true]{background:#39314f}
+#grid span,#shapes button{display:grid;justify-items:center;gap:2px}
+#close{background:#343543;color:white;width:100%;margin-top:16px}#shapes small{font-size:12px;color:#c6c5d5}
+#shapes svg,#grid svg{width:26px;height:26px;filter:drop-shadow(0 .6px .6px #0009)}
+#shapes{margin:9px 0}#shapes button{padding:5px 0}#grid{margin-top:6px}
+#marks{filter:drop-shadow(0 .6px .6px #0009)!important}
+main{min-height:570px}#sky{overflow:hidden}#shapes button{font-size:clamp(12px,3.55vw,14px)}
+@media(max-height:730px){header{padding-top:2px}#info{padding:0 0 3px}}#earth{z-index:0}#lines{z-index:1}#overlay{z-index:2}#sky>*{position:relative;grid-area:1/1;width:min(97cqw,99cqh);aspect-ratio:1;height:auto}#sky{grid-template-columns:100%;grid-template-rows:100%}
+#grid button{grid-template-columns:1.55fr repeat(4,1fr);font-size:12px;padding:2px;gap:2px}#grid>div{grid-template-columns:1.55fr repeat(4,1fr);font-size:11px}
+#grid button span{align-items:center;height:49px;border-radius:10px}
+#grid button span:nth-child(1){background:linear-gradient(130deg,#75675e,#393639)}
+#grid button span:nth-child(2){background:var(--sea)}
+#grid button span:nth-child(3){background:linear-gradient(135deg,#fcfdff,#a6b0bd)}
+#grid button span:nth-child(4){background:#9263d6}
+#grid button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #bc9aff}
+#looks{display:grid;grid-template-columns:repeat(4,1fr);background:#0b0c14}#looks button{font-size:clamp(11px,3.15vw,14px)}
+#looks button[aria-pressed=true]{background:#47385f}
+#versions{width:52%;margin-left:auto}footer{gap:10px}#group{font-size:14px}#group i{order:2}
+#shapes button{padding:4px 0}#shapes{margin:8px 0}#shapes small{line-height:15px}
+#zoom p{font-size:13px;color:#c5c6cf}#zoom{padding:12px}
+#readout{display:none}#versions button{font-size:13px}#close{margin-top:5px}
+#flags{grid-template-columns:repeat(5,minmax(0,1fr));display:grid;grid-template-columns:repeat(5,1fr);gap:4px}#flags button{min-width:0;display:grid;place-items:center;font-size:11px;padding:4px}#flags svg{width:26px;height:26px}#flags [aria-pressed=true] svg{width:min(100%,56px);height:56px}#atlas{color:#caaaff;width:100%}#close{position:sticky;bottom:0}
+#looks{display:flex;align-items:center;justify-content:center;gap:12px;background:none;color:#cdc6e1;height:32px;font-size:13px}#looks svg{height:36px;width:36px}
+#versions{width:62%}#versions [aria-pressed=true]{background:#554472}
+#grid button,#grid>div{grid-template-columns:30px repeat(4,1fr);padding:2px;gap:2px}#grid>div{min-height:32px}#grid strong{color:#d1b3ff}#grid button:nth-child(n+6) svg{width:50px;height:50px}#grid button span{min-width:0}#versions button{font-size:16px}#looks{color:#cfbaff}
+
+</style>
+<main><header><button id="matrix">Сравнить</button><div class="track" style="max-width:210px" id="themes" aria-label="Глобус"></div></header>
+<div id="sky"><svg id="earth" viewBox="0 0 240 240"><image id="base" width="240" height="240"/><path id="fill" fill="#9b6bff" opacity=".71"/><path id="blend" fill="#9b6bff" opacity=".34" style="mix-blend-mode:soft-light"/></svg><canvas id="lines"></canvas><svg id="overlay" viewBox="0 0 240 240"><g id="marks" style="filter:drop-shadow(0 1px 1.4px #000b)"></g></svg></div>
+<dialog id="zoom"><b id="heading"></b><div id="grid"></div><p>Сверху пины в реальном размере, снизу увеличены вдвое. Выберите строку для просмотра на глобусе.</p><button id="atlas"></button><div id="flags"></div><button id="close">Готово</button></dialog>
+<section><div class="row"><b>Города</b><div class="track" id="counts"></div></div><div id="shapes"></div><div class="track" id="looks"></div><footer><button id="group">Шёлк <i></i></button><div class="track" id="versions"></div></footer></section></main>
+<script src="roundflags.js"></script><script src="cities.js"></script><script>
+const $=id=>document.getElementById(id)
+// Travel Lights v375 • globe projection and Silk
+const globe={mapMode:false,view:(x,y,z)=>[x,y,z]}
+const WISH_LIFT = 0.2;
+const wishLift = (om) => WISH_LIFT * Math.min(1, om / 1.3);
+function wishArcSamples(a, b, e, view, N0) {
+  const dot = Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])), om = Math.acos(dot), so = Math.sin(om) || 1;
+  const N = N0 || Math.max(16, Math.round(om * 40)), hmax = wishLift(om), out = [];
+  for (let i = 0; i <= N; i++) {
+    const t = Math.min(e, i / N), k1 = Math.sin((1 - t) * om) / so, k2 = Math.sin(t * om) / so;
+    const q = view(a[0] * k1 + b[0] * k2, a[1] * k1 + b[1] * k2, a[2] * k1 + b[2] * k2);
+    const L = globe && globe.mapMode ? 1 : 1 + hmax * Math.sin(Math.PI * t);
+    const x = q[0] * L, y = q[1] * L, z = q[2] * L;
+    out.push([x, y, z, x * x + y * y < 1 && z < 0]);
+    if (t >= e) break;
+  }
+  return out;
+}
+function routeXY(r, e) {
+  const cam = `${globe.lon0},${globe.lat0},${globe.R},${globe.cx},${globe.cy},${e},${globe.mapMode}`;
+  if (r.cam === cam) return r.xy;
+  const W = r.world, N = W.length - 1, f = e * N, n = Math.floor(f), R = globe.R, cx = globe.cx, cy = globe.cy;
+  const pt = (x, y, z) => { const q = globe.view(x, y, z); return [cx + R * q[0], cy - R * q[1], q[0] * q[0] + q[1] * q[1] < 1 && q[2] < 0]; };
+  const xy = [];
+  for (let i = 0; i <= Math.min(n, N); i++) xy.push(pt(W[i][0], W[i][1], W[i][2]));
+  if (n < N && f > n) { const u = f - n, p = W[n], q = W[n + 1]; xy.push(pt(p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, p[2] + (q[2] - p[2]) * u)); }
+  r.cam = cam; r.xy = xy;
+  return xy;
+}
+function strokePts(ctx, pts) {
+  ctx.beginPath(); let pen = false, lx = 0;
+  const seam = globe && globe.mapMode ? globe.R * Math.PI : Infinity;
+  for (const [x, y, v] of pts) { if (v) { if (pen && Math.abs(x - lx) > seam) pen = false; pen ? ctx.lineTo(x, y) : ctx.moveTo(x, y); pen = true; lx = x; } else pen = false; }
+  ctx.stroke();
+}
+function silk375(ctx,xy,alpha){
+    const fr = xy.map(p => [p[0], p[1], !p[2]]);
+    const a0 = fr[0], a1 = fr[fr.length - 1];
+    if (!a0 || !a1 || (Math.abs(a1[0] - a0[0]) + Math.abs(a1[1] - a0[1]) < 1)) return;
+    const lg = ctx.createLinearGradient(a0[0], a0[1], a1[0], a1[1]);
+    lg.addColorStop(0, 'rgba(155,107,255,0)'); lg.addColorStop(0.15, 'rgba(155,107,255,0.25)'); lg.addColorStop(0.6, 'rgba(205,185,255,0.45)'); lg.addColorStop(1, 'rgba(255,255,255,0.7)');
+    ctx.strokeStyle = lg;
+    ctx.globalAlpha = alpha * 0.22; ctx.lineWidth = 3; strokePts(ctx, fr);
+    ctx.globalAlpha = alpha; ctx.lineWidth = 1; strokePts(ctx, fr);
+    return;
+
+}
+function routes(data,w){
+ const el=$('lines'),px=Math.round(w*devicePixelRatio),key=[px,data.length,silk,config.versions,config.shapes].join('/')
+ if(el.dataset.key===key)return
+ el.dataset.key=key;el.width=el.height=px;el.dataset.count=0
+ if(!silk)return
+ const ctx=el.getContext('2d')
+ ctx.scale(px/w,px/w);ctx.lineJoin=ctx.lineCap='round'
+ globe.R=globe.cx=globe.cy=w/2
+ const vec=([x,y])=>{let u=x/120-1,v=1-y/120;return [u,v,Math.sqrt(Math.max(0,1-u*u-v*v))]}
+ const home=vec(cities[9])
+ for(const pt of data)if(pt!==cities[9]){
+ const world=wishArcSamples(home,vec(pt),1,globe.view)
+ silk375(ctx,routeXY({world},1),1)
+ el.dataset.count++
+ }
+}
+const config={versions:1,themes:1,counts:1,shapes:0,looks:0},sets=[[13,18,17,18],[13,18,17,18],[12,17,16,17]],units=[12,13.8,13.8,12]
+const styles=[['Сейчас','Жемчуг','Лёд','Серебро'],['Сейчас','Матовая','Фарфор','Серебро'],['Сейчас','Классика','Коралл','Рубин'],['Сейчас','Жемчуг','Серебро','Кромка']]
+let silk=true
+const gloss=id=>'<defs><radialGradient id="'+id+'" cx=".31" cy=".24" r=".78"><stop stop-color="#fff" stop-opacity=".85"/><stop offset=".23" stop-color="#fff" stop-opacity=".16"/><stop offset=".54" stop-opacity="0"/><stop offset="1" stop-color="#1b0014" stop-opacity=".38"/></radialGradient></defs>'
+function defs(id){
+ return '<defs><linearGradient id="'+id+'m" x2="0%" y2="100%"><stop stop-color="#fafaff"/><stop offset="1" stop-color="#e3e3ed"/></linearGradient><radialGradient id="'+id+'r" cx="33%" cy="26%" r="74%"><stop stop-color="#ffc0ad"/><stop offset=".23" stop-color="#f44c40"/><stop offset=".59" stop-color="#e53935"/><stop offset="1" stop-color="#ae1423"/></radialGradient></defs>'+gloss(id)+'<defs><linearGradient id="'+id+'p" x2="32%" y2="100%"><stop stop-color="#fff"/><stop offset=".54" stop-color="#f6f5fb"/><stop offset="1" stop-color="#c1c6d6"/></linearGradient><linearGradient id="'+id+'s" x2="68%" y2="100%"><stop stop-color="#ccd0dc"/><stop offset=".38" stop-color="#fafcff"/><stop offset="1" stop-color="#adb5c5"/></linearGradient></defs>'
+}
+$('overlay').insertAdjacentHTML('afterbegin',defs('map'))
+function mark(i,iso,id,mini=false,v=config.versions){
+ const y=mini?[0,6.9,6.8,0][i]:0
+ if(v===0){ if(i===0)return '<circle r="6" fill="#121624" opacity=".91"/><circle r="5.37" fill="#f2f1f7"/><circle r="3.04" fill="#171925"/>'
+ if(i===1)return `<g transform="translate(0 ${y})"><path d="M0 -.42 C-.94 -2.54 -4.59 -5.44 -4.59 -8.8 A4.59 4.59 0 1 1 4.59 -8.8 C4.59 -5.44 .94 -2.54 0 -.42Z" stroke="#10131f" stroke-width=".84" stroke-linejoin="round" fill="url(#${id}m)"/><circle cy="-8.64" r="2.17" fill="#151726"/></g>`
+ if(i===2)return `<g transform="translate(${mini?-1:0} ${y}) rotate(12)"><path d="M0 0L-.86 -9H.86Z" fill="#161925" stroke="#10131c" stroke-width=".42"/><path d="M0 -.48L-.47 -8H.47Z" fill="#f4f4fa"/><circle cy="-10.3" r="3.5" fill="#460911"/><circle cy="-10.3" r="3.18" fill="url(#${id}r)"/></g>`
+ return `<circle r="6" fill="#161824"/><circle r="5.64" fill="white"/><image href="${roundFlags[iso]}" x="-5" y="-5" width="10" height="10"/><circle r="5" fill="none" stroke="#0f1120" stroke-opacity=".38" stroke-width=".19"/>`
+ }
+ if(v===1){ if(i===0)return '<circle r="6" fill="#121624" opacity=".91"/><circle r="5.37" fill="#f2f1f7"/><circle r="3.41" fill="#171925"/>'
+ if(i===1)return `<g transform="translate(0 ${y})"><path d="M0 -.42 C-.86 -2.45 -4.43 -5.44 -4.43 -8.8 A4.43 4.43 0 1 1 4.43 -8.8 C4.43 -5.44 .86 -2.45 0 -.42Z" stroke="#10131f" stroke-width=".59" stroke-linejoin="round" fill="url(#${id}m)"/><circle cy="-8.64" r="2.24" fill="#151726"/></g>`
+ if(i===2)return `<g transform="translate(${mini?-1:0} ${y}) rotate(12)"><path d="M0 0L-.76 -9H.76Z" fill="#161925" stroke="#10131c" stroke-width=".42"/><path d="M0 -.48L-.4 -8H.4Z" fill="#f4f4fa"/><circle cy="-10.3" r="3.17" fill="#460911"/><circle cy="-10.3" r="2.9" fill="url(#${id}r)"/></g>`
+ return `<circle r="6" fill="#161824"/><circle r="5.69" fill="white"/><image href="${roundFlags[iso]}" x="-5.15" y="-5.15" width="10.3" height="10.3"/><circle r="5.15" fill="none" stroke="#0f1120" stroke-opacity=".38" stroke-width=".19"/>`
+ } if(i===0)return '<circle r="6" fill="#121624" opacity=".91"/><circle r="5.37" fill="#f2f1f7"/><circle r="3.66" fill="#171925"/>'
+ if(i===1)return `<g transform="translate(0 ${y})"><path d="M0 -.42 C-.86 -2.45 -4.25 -5.44 -4.25 -8.8 A4.25 4.25 0 1 1 4.25 -8.8 C4.25 -5.44 .86 -2.45 0 -.42Z" stroke="#10131f" stroke-width=".45" stroke-linejoin="round" fill="url(#${id}m)"/><circle cy="-8.64" r="2.24" fill="#151726"/></g>`
+ if(i===2)return `<g transform="translate(${mini?-1:0} ${y}) rotate(12)"><path d="M0 0L-.67 -9H.67Z" fill="#161925" stroke="#10131c" stroke-width=".42"/><path d="M0 -.48L-.34 -8H.34Z" fill="#f4f4fa"/><circle cy="-10.3" r="2.92" fill="#460911"/><circle cy="-10.3" r="2.68" fill="url(#${id}r)"/></g>`
+ return `<circle r="6" fill="#161824"/><circle r="5.69" fill="white"/><image href="${roundFlags[iso]}" x="-5.23" y="-5.23" width="10.46" height="10.46"/><circle r="5.23" fill="none" stroke="#0f1120" stroke-opacity=".38" stroke-width=".19"/>`
+}
+function sample(i,v,id,iso='tr'){
+ const size=sets[v][i]
+ return '<svg aria-hidden="true" viewBox="-13 -13 26 26">'+(i===1||i===2?defs(id):'')+'<g transform="scale('+size/units[i]+')">'+mark(i,iso,id,true,v)+'</g></svg>'
+}
+const labels=['Текущий','Изящный','Лёгкий']
+function compare(){
+ const v=config.versions
+ $('heading').textContent='Все пины · '+options.themes[config.themes].toLowerCase()+' глобус'
+ $('grid').style.setProperty('--sea',config.themes?'#10131c':'#092856')
+ $('grid').innerHTML=[1,2].map(z=>'<div><strong>'+z+'×</strong>'+options.shapes.map(n=>'<span>'+n+'</span>').join('')+'</div>'+labels.map((n,j)=>'<button aria-pressed="'+(j===v)+'"><strong>'+options.versions[j]+'</strong>'+options.shapes.map((_,i)=>'<span style="background:var(--sea)">'+sample(i,j,'s'+z+j+i)+'</span>').join('')+'</button>').join('')).join('')
+ ;[...$('grid').querySelectorAll('button')].forEach((btn,i)=>btn.onclick=()=>{config.versions=i%3;draw();$('zoom').close()})
+ $('flags').innerHTML=''
+ $('atlas').textContent='Все флаги · '+Object.keys(roundFlags).length
+}
+$('matrix').onclick=()=>{compare();$('zoom').showModal()}
+$('atlas').onclick=()=>{
+ const box=$('flags')
+ if(box.childElementCount){box.innerHTML='';return}
+ box.innerHTML=Object.keys(roundFlags).sort().map(iso=>`<button aria-label="${iso}" aria-pressed="false">${sample(3,config.versions,'map',iso)}${iso.toUpperCase()}</button>`).join('')
+}
+$('flags').onclick=e=>{let b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')}
+$('close').onclick=()=>$('zoom').close()
+for(const id of ['fill','blend'])$(id).setAttribute('d',land)
+const options={versions:['0','А','Б'],themes:['Синий','Чёрный'],counts:['6','34','100'],shapes:['Точка','Капля','Булавка','Флаг']}
+for(const [id,names] of Object.entries(options))names.forEach((name,i)=>{
+ let btn=document.createElement('button');btn.textContent=name;btn.onclick=()=>{config[id]=i;draw()};$(id).append(btn)
+})
+$('group').onclick=()=>{silk=!silk;draw()}
+function draw(){
+ let {themes:t,counts:c,shapes:f,versions:v}=config,dims=sets[v]
+ let width=$('earth').getBoundingClientRect().width||360,u=240/width
+ if($('base').getAttribute('href')!==images[t])$('base').setAttribute('href',images[t])
+ for(let id in options)[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',config[id]===i))
+ $('group').setAttribute('aria-pressed',silk)
+ $('looks').innerHTML=sample(f,v,'caption')+labels[v]+' · '+dims[f]+' px'
+ ;[...$('shapes').children].forEach((b,i)=>b.innerHTML=sample(i,v,'mini'+i)+options.shapes[i]+'<small>'+dims[i]+' px</small>')
+ const data=cities.slice(0,[6,34,100][c]) 
+ routes(data,width)
+ if(silk){
+ const el=$('lines'),ctx=el.getContext('2d')
+ ctx.save();ctx.setTransform(el.width/240,0,0,el.height/240,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='destination-out'
+ for(let [x,y] of data){ctx.beginPath();ctx.arc(x,y,(f===3?10:f===0?7:2)*u,0,Math.PI*2);ctx.fill()}
+ ctx.restore()
+ }
+ let html=''
+ for(let [x,y,iso,name] of data){
+ html+='<g transform="translate('+x+' '+y+') scale('+dims[f]/units[f]*u+')"><title>'+name+'</title>'+mark(f,iso,'map')+'</g>'
+ }
+ $('marks').innerHTML=html
+}
+new ResizeObserver(draw).observe($('earth'));draw()
+</script></html>
