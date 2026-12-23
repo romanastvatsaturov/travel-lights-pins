@@ -1,0 +1,134 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#040508"><title>Travel Lights · Удаление данных</title>
+<style>
+@font-face{font-family:Manrope;src:url(manrope.woff2);font-weight:200 800;font-display:swap}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#040508;color:#f2f4f8;font:500 15px Manrope,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(18px + env(safe-area-inset-bottom))}
+button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+header,footer{max-width:393px;margin:auto;padding:10px 16px;text-align:center}
+nav,select{background:#191c26;border-radius:32px}
+nav{display:flex;padding:4px}nav button{flex:1;height:38px;border-radius:24px;color:#c5c9d6}
+nav [aria-pressed=true]{background:#393945;box-shadow:inset 0 0 0 1px #ffffff20;color:white}
+label{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:13px;color:#c5c9d6}
+select{max-width:70%;color:white;padding:8px 12px;font-size:14px;color-scheme:dark}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,393px));gap:18px;justify-content:center}
+section{container-type:inline-size}
+aside,footer{font-size:13px;color:#afb4c5}aside{padding:10px 20px 12px;display:flex;justify-content:space-between}
+article,dialog{background:linear-gradient(166deg,#191c26 0px,#0f1119 115px,#06070b 295px);border-radius:26px 26px 0 0;box-shadow:inset 0 1px 0 #e1e4ff26,0 -10px 24px #02030842;padding:0 20px 22px}
+article:before,dialog:before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:#ffffff47;margin:auto;position:relative;top:9.5px;margin-bottom:51px}
+h2{font:700 clamp(22px,6.5cqw,26px)/1.13 Manrope,system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 8px;position:relative;bottom:10px}
+p{font-size:clamp(15px,4cqw,16px);font-weight:500;line-height:1.4;color:#c5c9d6;text-wrap:balance;min-height:2lh;position:relative;bottom:6px;margin:0 0 12px}
+.primary,.plain,.row{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;border-radius:999px;font-size:16px;font-weight:600}
+.primary{color:#040508;background:#f2f4f8;box-shadow:inset 0 1px 0 #ffffff40}
+button:active{opacity:.72}svg{display:block;width:18px;height:18px;flex:none}
+.row{justify-content:flex-start;gap:12px;border-radius:0;font-size:15px}.row svg,.status svg{width:22px;height:22px}
+.danger{color:#ff858e}.card,.status{background:#ffffff0b;border-radius:18px;padding:0 14px;margin-top:14px}
+.status{display:flex;gap:10px;align-items:center;padding:12px 14px;margin:0 0 16px;font-size:14px}
+.status svg{color:#c4acff}.warn svg{color:#ffcd83}
+.row+.row,.mini+.mini{border-top:1px solid #ffffff15}
+.mini{display:flex;justify-content:space-between;padding:10px 0;font-size:14px}
+dialog{margin:auto auto 0;color:inherit;width:min(100%,393px);max-width:100%;max-height:92dvh;border:0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+dialog::backdrop{background:#000a}dialog[open]{animation:rise 340ms cubic-bezier(.333333,1,.666667,1)}
+@keyframes rise{from{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+@media(max-width:759px){main{grid-template-columns:min(100%,430px);gap:0}}
+@media(max-height:700px){h2{font-size:22px;bottom:4px;margin-bottom:6px}p{bottom:3px}.primary{height:48px}article:before{margin-bottom:39px}article{padding-bottom:14px}aside{padding-block:6px 9px}}
+.short{display:none}@container(max-width:365px){.short{display:inline}.long{display:none}article{padding-inline:16px}}
+
+body{max-width:430px;margin:auto;min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 75% 35%,#141727,transparent 58%),#040508}
+header{width:100%;margin:0 auto 28px}section{margin-top:auto}article{min-height:320px}header{margin-bottom:0} .mini{font-size:14px} .mini b{max-width:60%}nav button{font-size:14px}
+nav+nav{margin-top:10px}label{padding:4px}aside{color:#cbc1ed}
+.card{margin:0 0 16px}.mini{gap:10px;align-items:center}.mini b{text-align:right}
+.row{height:auto;min-height:54px}.row b{margin-left:auto;color:#c5c9d6;font-size:13px}
+.warn{color:#ffcb90}footer{margin:0 auto}small{display:block;color:#aeb2c4;margin:14px auto 0;font-size:13px}
+button:focus-visible,select:focus-visible{outline:2px solid #bc9eff}
+@media(prefers-reduced-motion:no-preference){article{animation:rise 340ms cubic-bezier(.333333,1,.666667,1)}}
+
+header{padding-top:16px;margin-bottom:12px}
+#scene{max-width:73%}label{gap:6px;margin-top:12px}
+#desc{color:#c5b1ff}
+#view .danger{color:#ff9297;background:#ef576614;margin:10px 0;font-weight:650}
+#view .danger:disabled{opacity:.42;cursor:default}
+#view .plain{color:#d8dbe7}
+#view .row{justify-content:center;gap:8px}
+#view input{width:100%;height:50px;padding:0 16px;font:600 16px Manrope,system-ui;background:#ffffff09;color:white;border:1px solid #ffffff36;border-radius:16px;outline-color:#bf9bff}
+#view .card{padding-block:3px}#view .mini b{text-align:right}
+#view .muted{color:#afb4c5;font-size:13px;font-weight:500;line-height:1.45;margin:12px 0 16px}
+#view .alert{color:#ffca8c}
+#view .fine{color:#cec0ff}
+#view .mini{gap:8px}
+#view .reset{min-height:44px}
+#view article{min-height:0}
+#view .primary{margin-bottom:4px}
+#view label{display:block;color:#cad0df;font-size:14px;margin-bottom:8px}
+#view h2:focus{outline:none}
+@media(max-height:700px){header{padding-top:6px}#desc{margin-top:4px}aside{padding-top:0}#view .plain{height:46px}}
+</style><body><header>
+<nav id="m" aria-label="Вариант"></nav>
+<label>Сценарий<select id="scene"></select></label>
+<small id="desc"></small></header><section><aside><span>Данные</span><span id="step"></span></aside><div id="view"></div></section>
+<footer>Демо · Реальные данные не меняются</footer>
+<script>
+const paths={"save":"M14 4.5v12M9 11.5l5 5 5-5M5 17.5v3A2.5 2.5 0 0 0 7.5 23h13a2.5 2.5 0 0 0 2.5-2.5v-3","restore":"M5.5 14a8.5 8.5 0 1 0 2.5-6M5 4.5V9h4.5M14 9.5V14l3 2","trash":"M5 8h18M11 8V5.5h6V8M7.5 8l1 14a2 2 0 0 0 2 1.8h7a2 2 0 0 0 2-1.8l1-14M12 12.5v7M16 12.5v7"}, $=id=>document.getElementById(id), v=$('view'), d=$('sheet'), scene=$('scene')
+Object.assign(paths,{back:'M17.5 5.83l-8.17 8.17 8.17 8.17',file:'M7 3.5h9l5.5 5.5v15H7z M16 4v5.5h5 M11 14h6m-6 4h4',ok:'M5 14l6 6L23 7',time:'M14 4a10 10 0 1 1-.01 0M14 8v6l4 2'})
+
+const svg=k=>'<svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+(k==='back'?2.2:1.9)+'"><path d="'+paths[k]+'"/></svg>'
+const btn=(a,t,c='plain')=>'<button class="'+c+'" data-act="'+a+'">'+t+'</button>'
+
+
+
+let mode=({a:0,b:1,c:2})[location.hash.slice(1)]??1
+const labels=['А · Одно подтверждение','Б · С учётом копии','В · Ввод слова']
+const scenes=['Копия устарела','Копии нет','Копия актуальна','Копия без фото','Ошибка сохранения','Пустой профиль','Сбой удаления']
+scene.innerHTML=scenes.map(t=>'<option>'+t+'</option>').join('')
+let n=0,saved=false
+const card=(...rows)=>'<div class="card">'+rows.map(([t,u])=>'<div class="mini"><span>'+t+'</span><b>'+u+'</b></div>').join('')+'</div>'
+const primary=(a,t,k)=>btn(a,(k?svg(k):'')+t,'primary')
+const red=(a,t)=>btn(a,svg('trash')+t,'plain danger')
+const cancel=btn('home','Отмена')
+function show(step,title,text,html){
+ $('step').textContent=step
+ v.innerHTML='<article><h2 tabindex="-1">'+title+'</h2><p>'+text+'</p>'+html+'</article>'
+ v.querySelector('h2').focus({preventScroll:true})
+}
+function reset(){
+ n=scene.selectedIndex;saved=false
+ $('m').innerHTML=['А','Б','В'].map((l,i)=>'<button data-mode="'+i+'" aria-pressed="'+(mode===i)+'">'+l+'</button>').join('')
+ $('desc').textContent=labels[mode]
+ go('ask')
+}
+function go(a){
+ const empty=n===5,good=saved||n===2,risk=!empty&&!good
+ const status=saved?'Новая копия проверена.':['В копии нет двух новых городов.','Внешней копии пока нет.','После проверки копии изменений не было.','В копии нет 62 фотографий.','Последнюю копию не удалось проверить.','Поездок пока нет.','Последняя копия устарела.'][n]
+ const title=empty?'Сбросить профиль?':'Удалить все данные?'
+ const scope=empty?'С этого устройства удалятся профиль и настройки.':'Из Travel Lights на этом устройстве исчезнут все поездки и фото.'
+ const counts=empty?'':card(['Страны','34'],['Города','118'],['Фото в приложении','62'])
+ const info='<div class="muted">'+(empty?'':'Также удалятся планы, места, дом, профиль, настройки, корзина фото и локальная история. ')+'Файлы в iCloud Drive и снимки в «Фото» останутся.</div>'
+ const alert='<div class="muted '+(risk?'alert':'fine')+'">'+status+'</div>'
+ const save=primary('save','Сохранить копию','save')
+ const action=empty?'Сбросить профиль':'Удалить с устройства'
+ if(a==='home')return show('Обзор','Данные',status,(!empty?save:'')+red('ask',empty?'Сбросить профиль':'Удалить данные'))
+ if(a==='ask'){
+ if(mode===0)return show('Подтверждение',title,scope,counts+info+(!empty?alert:'')+red('run',action)+cancel)
+ if(mode===1&&risk)return show('Защита поездок','Сначала сохранить копию?',status+' Удаление нельзя отменить.',counts+save+btn('confirm','Продолжить без новой копии')+cancel)
+ if(mode===2&&!empty)return show('Подтверждение',title,scope,info+alert+'<label for="word">Введите слово «Удалить»</label><input id="word" autocomplete="off" spellcheck="false" placeholder="Удалить">'+red('run',action).replace('<button','<button disabled')+cancel)
+ return go('confirm')
+ }
+ if(a==='save')return show('Сохранение','Сохранить поездки?','Сохраните файл вне приложения, затем выберите его для проверки.',counts+primary('verify','Сохранить · 24,8 МБ','save')+cancel)
+ if(a==='verify')return show('Демо · Файлы','Проверить копию','Выберите файл, который только что сохранили.',primary('check','Travel Lights · 24,8 МБ','file')+cancel)
+ if(a==='check'){
+ if(n===4)return show('Проверка','Копия не проверена','Данные на телефоне сохранены. Попробуйте выбрать другой файл.',primary('retry','Проверить другой файл','file')+cancel)
+ saved=true;return go('confirm')
+ }
+ if(a==='retry'){saved=true;return go('confirm')}
+ if(a==='confirm')return show('Подтверждение',title,scope,counts+info+(empty?'':alert)+red('run',action)+cancel)
+ if(a==='run'&&n===6)return show('Пример сбоя','Удаление не завершено','Часть данных могла удалиться. Проверьте содержимое приложения перед повтором.',primary('home','К данным')+btn('confirm','Вернуться к подтверждению'))
+ if(a==='run')return show('Демонстрация завершена',empty?'Профиль сброшен':'Данные удалены','Это пример финального экрана. Ваши поездки и файлы не изменились.',primary('reset','Повторить пример','restore'))
+}
+document.oninput=e=>{if(e.target.id==='word')v.querySelector('[data-act=run]').disabled=e.target.value.trim().toLowerCase()!=='удалить'}
+document.onclick=e=>{let b=e.target.closest('button');if(!b||b.disabled)return
+ if(b.dataset.mode!=null){mode=+b.dataset.mode;history.replaceState(null,'','#'+'abc'[mode]);reset()}
+ else if(b.dataset.act==='reset')reset()
+ else go(b.dataset.act)}
+scene.onchange=reset;reset()
+</script>
