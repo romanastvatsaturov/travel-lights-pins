@@ -1,0 +1,287 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#040508"><title>Travel Lights · Данные</title>
+<style>
+@font-face{font-family:Manrope;src:url(manrope.woff2);font-weight:200 800;font-display:swap}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#040508;color:#f2f4f8;font:500 15px Manrope,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(18px + env(safe-area-inset-bottom))}
+button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+header,footer{max-width:393px;margin:auto;padding:10px 16px;text-align:center}
+nav,select{background:#191c26;border-radius:32px}
+nav{display:flex;padding:4px}nav button{flex:1;height:38px;border-radius:24px;color:#c5c9d6}
+nav [aria-pressed=true]{background:#393945;box-shadow:inset 0 0 0 1px #ffffff20;color:white}
+label{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:13px;color:#c5c9d6}
+select{max-width:70%;color:white;padding:8px 12px;font-size:14px;color-scheme:dark}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,393px));gap:18px;justify-content:center}
+section{container-type:inline-size}
+aside,footer{font-size:13px;color:#afb4c5}aside{padding:10px 20px 12px;display:flex;justify-content:space-between}
+article,dialog{background:linear-gradient(166deg,#191c26 0px,#0f1119 115px,#06070b 295px);border-radius:26px 26px 0 0;box-shadow:inset 0 1px 0 #e1e4ff26,0 -10px 24px #02030842;padding:0 20px 22px}
+article:before,dialog:before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:#ffffff47;margin:auto;position:relative;top:9.5px;margin-bottom:51px}
+h2{font:700 clamp(22px,6.5cqw,26px)/1.13 Manrope,system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 8px;position:relative;bottom:10px}
+p{font-size:clamp(15px,4cqw,16px);font-weight:500;line-height:1.4;color:#c5c9d6;text-wrap:balance;min-height:2lh;position:relative;bottom:6px;margin:0 0 12px}
+.primary{color:#040508;background:#f2f4f8;box-shadow:inset 0 1px 0 #ffffff40}
+button:active{opacity:.72}svg{display:block;width:18px;height:18px;flex:none}
+@keyframes rise{from{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+@media(max-width:759px){main{grid-template-columns:min(100%,430px);gap:0}}
+@media(max-height:700px){h2{font-size:22px;bottom:4px;margin-bottom:6px}p{bottom:3px}article:before{margin-bottom:39px}article{padding-bottom:14px}aside{padding-block:6px 9px}}
+.short{display:none}@container(max-width:365px){.short{display:inline}.long{display:none}article{padding-inline:16px}}
+
+:root{--tile:#23262d;--ink:#f2f4f8;--line:#ffffff13;--height:52px;color-scheme:dark}
+@media(max-height:700px){:root{--height:48px}}
+article{overflow:hidden}
+article .primary,article .second,article .destruct{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-size:16px;font-weight:600;min-height:var(--height);padding:8px 12px;width:100%;text-align:center}
+article .second,.tile,.info{background:var(--tile);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+article .destruct{background:var(--danger);color:#110708}
+article>*+button,article>*+.tile,article>*+.info{margin-top:10px}
+article p+button,article p+.tile,article p+.info{margin-top:0}
+article .info+button,article .primary+.tile,article .tile+button,article .tile+.tile,article .info+.tile{margin-top:16px}
+.tile,.info{border-radius:22px;overflow:hidden}
+.tile button,.line{display:flex;align-items:center;text-align:left;width:100%;gap:12px;min-height:56px;padding:10px 16px;font-weight:600;font-size:16px;position:relative}
+.tile button+button:before,.line+.line:before{content:'';position:absolute;top:0;left:50px;right:0;height:1px;background:var(--line)}
+.line+.line:before{left:16px}
+.tile svg{width:22px;height:22px}
+.tile span{flex:1}
+.tile small{display:block;color:#c5c9d6;font-size:13px;font-weight:500;margin-top:3px}
+.tile .arrow{color:#9399a8;width:14px;height:16px}
+.tile button:active{background:#ffffff08}
+@container(max-width:350px){.tile button{font-size:15px;gap:9px;padding-inline:12px}article .primary,article .second,article .destruct{font-size:15px}}
+
+body{min-height:100svh;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+
+main{display:grid;grid-template-columns:minmax(0,430px);width:100%;margin:auto;align-items:start;gap:14px}
+@media(min-width:740px){main{grid-template-columns:repeat(2,minmax(0,393px));gap:22px 14px}}
+
+aside{padding:14px 20px 10px;font-weight:600;align-items:center}
+aside span{color:#777e8d;font-variant-numeric:tabular-nums}
+article{animation:appear .34s cubic-bezier(.333,1,.667,1)}
+@keyframes appear{from{opacity:.55;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){article{animation:none}}
+.primary svg{width:19px;height:19px}
+.tile button,.tile .detail{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 16px;font-size:16px;font-weight:600;line-height:1.35}
+.tile button+button:before{left:48px}
+.warn button:last-child{color:#ff7777}
+.tile .sub{font-size:14px;color:#c5c9d6;font-weight:500;white-space:nowrap}
+.guard{display:flex;align-items:center;gap:9px;color:#c5c9d6;font-size:14px;line-height:1.4;margin:14px 2px 16px}
+.guard svg{width:19px;height:19px}
+.guard+.primary{margin:0}
+@container(max-width:350px){.tile button,.tile .detail{font-size:14px;gap:7px;padding-inline:12px}.tile button+button:before{left:41px}.tile .sub,.guard{font-size:13px}}
+i{width:46px;height:28px;border-radius:20px;background:#595c65;flex:none;padding:3px}
+i:after{content:'';display:block;height:22px;width:22px;border-radius:100%;background:white;box-shadow:0 1px 3px #0004}
+[aria-checked=true] i{background:#f2f4f8}
+[aria-checked=true] i:after{transform:translateX(18px);background:#191c22}
+@media(prefers-reduced-motion:no-preference){i:after{transition:transform .18s}}
+
+#notice{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#292c35;color:white;border:1px solid #ffffff25;border-radius:22px;box-shadow:0 6px 22px #0009;padding:12px 18px;font-size:14px;pointer-events:none;white-space:nowrap}
+#notice:empty{display:none}
+footer{padding:18px 0}
+
+.face{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.face h2{bottom:0;margin:0}
+.face b{display:grid;place-items:center;position:relative;width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,#454953,#1b1e27);box-shadow:inset 0 0 0 1px #ffffff30;font-size:17px}
+.mark:after{content:'';position:absolute;right:0;top:0;width:8px;height:8px;border-radius:50%;background:#fafafa;border:2px solid #13151c}
+.dot{display:block;width:8px;height:8px;background:#fafafa;border-radius:50%}
+.tile small.sub{margin:0;color:#e3e5ee}
+
+main{display:block;width:100%;max-width:430px;margin:auto auto 0}
+header{margin:0 auto;width:100%;padding:10px 14px}
+nav button{min-height:44px;font-weight:600}
+header .bar{display:flex;align-items:center;gap:8px;margin-top:8px}
+select{max-width:none;min-width:0;flex:1;height:44px;padding-inline:14px;font-size:16px}
+#reset{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#191c26}
+#reset svg{width:23px;height:23px}
+#demo{font-size:13px;font-weight:500;line-height:1.45;color:#bbbfc9;margin-top:9px}
+.face+.tile{margin-top:0}
+article .risk{color:#ff7777}
+article .plain{margin:0 0 16px;display:flex;align-items:center;gap:9px;color:#c5c9d6;line-height:1.45;font-size:14px}
+article .plain svg{width:20px;height:20px}
+article .plain+button{margin-top:0}
+article button:disabled{opacity:.5;cursor:default}
+article h2:focus{outline:none}
+.tile .sub{font-size:13px;margin:0}
+#versions{border-top:1px solid #ffffff13}
+#versions button{font-weight:500}
+#versions+button{border-top:1px solid #ffffff13}
+[aria-expanded=true] .arrow{transform:rotate(90deg)}
+#notice{bottom:calc(100% - 180px);max-width:94%;white-space:normal;text-align:center}
+@container(max-width:350px){.face+.tile button{letter-spacing:-.03em;padding-inline:9px;gap:5px}}
+article{position:relative}
+.grip{position:absolute;inset:0 0 auto;height:36px;touch-action:none}
+</style><body><header><nav aria-label="Экран"><button id="pro">Профиль</button><button id="home">Данные</button></nav>
+<div class="bar"><select id="scene" aria-label="Пример"></select><button id="reset" aria-label="Сбросить пример"></button></div><div id="demo">Демо · Файлы и поездки не меняются</div></header>
+<main><section id="view"></section></main><div id="notice" role="status"></div><script>
+const paths={"save":"M14 4.5v12M9 11.5l5 5 5-5M5 17.5v3A2.5 2.5 0 0 0 7.5 23h13a2.5 2.5 0 0 0 2.5-2.5v-3","restore":"M5.5 14a8.5 8.5 0 1 0 2.5-6M5 4.5V9h4.5M14 9.5V14l3 2","trash":"M5 8h18M11 8V5.5h6V8M7.5 8l1 14a2 2 0 0 0 2 1.8h7a2 2 0 0 0 2-1.8l1-14M12 12.5v7M16 12.5v7"}, $=id=>document.getElementById(id), v=$('view'), d=$('sheet'), scene=$('scene')
+Object.assign(paths,{back:'M17.5 5.83l-8.17 8.17 8.17 8.17',file:'M7 3.5h9l5.5 5.5v15H7z M16 4v5.5h5 M11 14h6m-6 4h4',ok:'M5 14l6 6L23 7',time:'M14 4a10 10 0 1 1-.01 0M14 8v6l4 2'})
+
+const svg=k=>'<svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+(k==='back'?2.2:1.9)+'"><path d="'+paths[k]+'"/></svg>'
+
+Object.assign(paths,{flag:'M6.42 24.5V4.67M6.42 5.25c4.67-2.33 8.17 2.33 13.42 0v10.5c-5.25 2.33-8.75-2.33-13.42 0',arrow:'M10 5l9 9-9 9',layers:'M3 9l11-6 11 6-11 6zM3 14l11 6 11-6M3 19l11 6 11-6',bell:'M5 20h18l-2-4v-5a7 7 0 0 0-14 0v5zM11 23q3 4 6 0',folder:'M3 7q0-2 2-2h6l3 3h9q2 0 2 2v11q0 2-2 2H5q-2 0-2-2z'})
+paths.photo='M6 5h16q2 0 2 2v14q0 2-2 2H6q-2 0-2-2V7q0-2 2-2ZM5 20l7-7 5 5 3-3 4 4M19 10a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0'
+paths.guard='M14 3L24 7V13Q24 21 14 25Q4 21 4 13V7ZM9.5 13.5L13 17L19 10.5'
+paths.pin='M14 25Q5 16 5 11a9 9 0 1 1 18 0Q23 16 14 25ZM17 11a3 3 0 1 1-6 0 3 3 0 1 1 6 0'
+paths.pass='M6 4h15a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6z M6 4v20M10 20h9M19 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0 M10 12h9M14.5 7.5q-4 4.5 0 9q4-4.5 0-9'
+paths.look='M4 8h5m5 0h10M4 20h11m5 0h4M14 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M20 20a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0'
+const cases=['Копия устарела','Копии нет','Копия актуальна','Копия без фото','Пустой профиль','Ошибка сохранения','Ошибка восстановления','Ошибка удаления','Не хватает места']
+scene.innerHTML=cases.map(x=>'<option>'+x+'</option>').join('')
+$('reset').innerHTML=svg('restore')
+const tile=x=>'<div class="tile">'+x+'</div>'
+const sub=x=>x?'<small class="sub">'+x+'</small>':''
+const row=(id,k,t,h='')=>'<button id="'+id+'">'+svg(k)+'<span>'+t+'</span>'+sub(h)+svg('arrow').replace('<svg','<svg class="arrow"')+'</button>'
+const sw=(id,k,t,on,h='')=>'<button role="switch" id="'+id+'" aria-checked="'+on+'">'+svg(k)+'<span>'+t+'</span>'+sub(h)+'<i></i></button>'
+const btn=(id,t,k='',cls='primary')=>'<button id="'+id+'" class="'+cls+'">'+(k?svg(k):'')+t+'</button>'
+const secondary=(id,t,k='')=>btn(id,t,k,'second')
+const note=(t,k='guard')=>'<div class="plain">'+svg(k)+t+'</div>'
+const back=secondary('back','Назад','back'),cancel=secondary('back','Отмена'),ok=btn('return','Готово','ok')
+let page,mode,cities,photos,file,auto,remind,versions,source,include,guard,origin,opened,timer,armedAt,testing=false
+const current=()=>file&&file.n===cities&&file.p===photos
+const status=()=>!cities?'Поездок пока нет. Можно восстановить их из файла.':!file?'Файла пока нет. Сохраните поездки и фото.':current()?'Все поездки и фото сохранены в файле.':file.n===cities?'Поездки сохранены. В файле нет фотографий.':cities===118&&file.n===116?'Копия сохранена вчера в 18:40. Затем вы добавили два города.':'Поездки изменились. Обновите копию в файле.'
+function reset(){
+ mode=scene.selectedIndex;cities=mode===4?0:118;photos=cities?62:0
+ file=[1,4].includes(mode)?null:{n:[2,3].includes(mode)?118:116,p:mode===3?0:62}
+ auto=remind=include=true;versions=cities?[118,116,112]:[];guard=source=null;opened=false;origin='home';go('home')
+}
+function flash(t){clearTimeout(timer);$('notice').textContent=t;timer=setTimeout(()=>$('notice').textContent='',1700)}
+function display(title,desc,body){
+ v.innerHTML='<article><div class="grip" aria-hidden="true"></div>'+(title?'<h2 tabindex="-1">'+title+'</h2>':'')+(desc?'<p>'+desc+'</p>':'')+body+'</article>'
+}
+function go(next){
+ clearTimeout(timer);$('notice').textContent='';page=next
+ $('pro').setAttribute('aria-pressed',page==='pro');$('home').setAttribute('aria-pressed',page!=='pro')
+ if(next!=='confirm')armedAt=Infinity
+ let hint=remind&&cities&&!current()
+ switch(page){
+ case 'pro':
+ display('','','<div class="face"><b class="'+(hint?'mark':'')+'">РА</b><h2>Профиль</h2></div>'+tile(row('pass','pass','Паспорт путешественника'))+tile(row('look','look','Оформление')+row('data','folder','Данные',hint?'Обновить копию':'')));break
+ case 'home':
+ opened=false;include=true;origin='home'
+ display('Данные',status(),tile(row('save','save','Сохранить копию')+row('pick','restore','Восстановить из файла')+row('auto','layers','Автокопии')+row('remove','trash','Удалить данные')).replace('class="tile"','class="tile warn"'))
+ if(!cities){$('save').disabled=true;$('remove').disabled=true}break
+ case 'save':
+ display('Сохранить копию?','В копию войдут поездки, места и настройки профиля.',tile(sw('photos','photo','Фото ('+photos+')',include,photos?'23,6 МБ':'0 МБ'))+btn('export','Сохранить · '+(include&&photos?'24,8':'1,2')+' МБ','save')+cancel)
+ if(!photos)$('photos').disabled=true;break
+ case 'saved':display('Копия обновлена',include?'В файл вошли поездки и фотографии.':'Фотографии не вошли в эту копию.',ok);break
+ case 'pick':
+ display('Выберите копию','Примеры файлов для проверки. Ваши файлы не открываются.',tile((file?row('own','file','Моя копия',file.n+' городов'):'')+row('old','file','Вчера, 18:40','116 городов')+row('light','file','Без фото','112 городов')+row('bad','file','Повреждённый файл')+(guard?row('safe','guard','Защитная копия',guard.n+' городов'):''))+cancel);break
+ case 'bad':display('Файл повреждён','Данные не изменились. Выберите другой файл.',btn('pick','Выбрать другой файл','folder')+cancel);break
+ case 'restore':{
+ let missing=cities-source.n,detail=missing===2&&cities===118?'Без Лиссабона и Порту.':missing>0?'В копии меньше городов.':!cities?'Поездки загрузятся.':'Данные заменятся.'
+ let label=source.local?'Локальная версия':source.p?'Файл с фото':'Файл без фото'
+ display('Восстановить данные?',label+' · '+source.n+' городов. '+detail,(cities?note('Сначала сохраним на телефоне копию текущих данных с фото.'):'')+(!source.p?note('Фото на телефоне сохранятся.','photo'):'')+btn('apply',source.local?'Восстановить версию':'Восстановить из файла','restore')+cancel);break}
+ case 'restored':display('Данные восстановлены','На телефоне '+cities+' городов и '+photos+' фото.',ok+(guard?secondary('undo','Вернуть прежние данные','restore'):''));break
+ case 'auto':
+ display('Автокопии',autoText(),tile(sw('make','layers','Создавать копии',auto)+row('history','time','История',versions.length?'Сегодня, 09:20':'').replace('<button','<button aria-expanded="'+opened+'"')+'<div id="versions" '+(opened?'':'hidden')+'>'+(versions.map((n,i)=>row('ver'+i,'file',['Сегодня, 09:20','Вчера, 18:40','3 дня назад'][i],n+' городов')).join('')||'<div class="detail">Копий пока нет</div>')+'</div>'+sw('notify','bell','Напоминать в профиле',remind)));break
+ case 'protect':
+ display('Сохранить копию?',!file?'Копии пока нет. Перед удалением сохраните поездки.':file.n===cities?'В файле нет фотографий. Сохраните полную копию.':'Копия устарела. Сохраните последние изменения.',btn('backup','Сохранить · '+(photos?'24,8':'1,2')+' МБ','save')+cancel);break
+ case 'confirm':
+ if(!current()||!cities)return go('home')
+ display('Удалить навсегда?',cities+' городов, '+photos+' фото и автокопии удалятся с телефона.',note('Файл с копией останется.','ok')+btn('return','Оставить данные')+btn('erase','Удалить навсегда','trash','second risk'))
+ armedAt=performance.now()+650;break
+ case 'deleted':display('Данные удалены','Профиль очищен в демо. Копия в файле доступна.',ok+secondary('pick','Восстановить из файла','restore'));break
+ case 'error':display(mode===8?'Недостаточно места':mode===6?'Ошибка восстановления':mode===7?'Ошибка удаления':'Копия не сохранена',mode===8?'Нет места для копии. Поездки не изменились.':'Поездки и фотографии остались на месте.',btn('return','Вернуться к данным','back'));break
+ }
+ if(!testing){let title=v.querySelector('h2');title.tabIndex=-1;title.focus({preventScroll:true});window.scrollTo(0,0)}
+}
+function autoText(){return auto?'На телефоне — до 3 копий за 7 дней. Фото в них не входят.':'Новые копии не создаются. Старые доступны до 7 дней.'}
+function exitSheet(){go(page==='restore'?origin:page==='home'?'pro':'home')}
+function act(id){
+ if(['pass','look'].includes(id))return flash('В демо доступен раздел «Данные»')
+ if(id==='back')return exitSheet()
+ if(id==='data'||id==='return')return go('home')
+ if(['save','pick','auto','bad'].includes(id))return go(id)
+ if(id==='photos'){include=!include;$('photos').setAttribute('aria-checked',include);$('export').lastChild.textContent='Сохранить · '+(include?'24,8':'1,2')+' МБ';return}
+ if(id==='backup'||id==='export'){
+ if(mode===5)return go('error')
+ file={n:cities,p:id==='backup'||include?photos:0};go(id==='backup'?'confirm':'saved');return
+ }
+ if(id==='remove')return go(current()?'confirm':'protect')
+ if(id==='erase'&&page==='confirm'&&current()){
+ if(performance.now()<armedAt)return
+ if(mode===7)return go('error')
+ cities=photos=0;versions=[];guard=null;go('deleted');return
+ }
+ if(id==='make'){auto=!auto;$('make').setAttribute('aria-checked',auto);v.querySelector('p').textContent=autoText();return}
+ if(id==='notify'){remind=!remind;$('notify').setAttribute('aria-checked',remind);return}
+ if(id==='history'){opened=!opened;$('versions').hidden=!opened;$('history').setAttribute('aria-expanded',opened);return}
+ if(['own','old','light','safe'].includes(id)||id.startsWith('ver')){
+ origin=page
+ source=id==='own'?file:id==='safe'?guard:id==='old'?{n:116,p:62}:id==='light'?{n:112,p:0}:{n:versions[+id.slice(3)],p:0,local:true}
+ return go('restore')
+ }
+ if(id==='apply'&&source){
+ if(mode===6||mode===8)return go('error')
+ guard=cities?{n:cities,p:photos}:null;cities=source.n;photos=source.p||photos;return go('restored')
+ }
+ if(id==='undo'&&guard){cities=guard.n;photos=guard.p;guard=null;go('home');flash('Прежние данные возвращены')}
+}
+v.onclick=e=>{let b=e.target.closest('button');if(b&&!b.disabled&&e.detail<2)act(b.id)}
+$('pro').onclick=()=>go('pro');$('home').onclick=()=>go('home');scene.onchange=reset;$('reset').onclick=reset
+document.onkeydown=e=>{if(e.key==='Escape')exitSheet()}
+let y=null
+v.onpointerdown=e=>{if(e.target.matches('.grip')){y=e.clientY;v.setPointerCapture(e.pointerId)}}
+v.onpointerup=e=>{if(y!==null&&e.clientY-y>50)exitSheet();y=null}
+v.onpointercancel=()=>y=null
+document.body.onclick=e=>{if(e.target===document.body&&page!=='pro')exitSheet()}
+reset()
+if(location.search==='?qa'){
+ document.body.innerHTML='<output></output><div></div>'
+ for(let [w,h] of [[393,647],[320,568],[375,667],[390,844],[430,932],[1024,768],[1440,800]]){
+ let f=document.createElement('iframe');f.style.border='0';f.width=w;f.height=h;f.src='?sample';document.body.appendChild(f)
+ }
+}else if(location.search==='?sample'&&parent!==window){
+ testing=true
+ document.fonts.ready.then(()=>{
+ let failures=new Set(),steps=0
+ function assert(t,k){if(!t)failures.add(k)}
+ function check(){
+ steps++
+ for(let el of document.querySelectorAll('button,p,select,.plain')){
+ if(!el.offsetWidth)continue
+ assert(el.scrollWidth<=el.clientWidth+1,'wide '+el.innerText)
+ if(el.matches('button,select'))assert(Math.min(el.offsetWidth,el.offsetHeight)>=44,'target '+el.id)
+ if(el.matches('.tile button'))assert(el.offsetHeight===52,'row '+el.id)
+ if(el.matches('p,.plain'))assert(el.offsetHeight<=parseFloat(getComputedStyle(el).lineHeight)*2+1,'text '+el.innerText)
+ }
+ assert(document.body.scrollWidth<=innerWidth,'overflow')
+ }
+ function run(i,path,end){
+ scene.selectedIndex=i;reset();check()
+ for(let id of path.split(' ')){
+ if(id==='wait'){armedAt=0;continue}
+ if(!$(id)||$(id).disabled){failures.add('missing '+i+' '+id+' '+page);break}
+ $(id).click();check()
+ }
+ assert(page===end,path+'->'+page)
+ }
+ try{
+ for(let i=0;i<9;i++){
+ run(i,'pro data auto make history history make notify pro','pro');assert(!v.querySelector('.mark'),'notify')
+ run(i,'pick bad pick back','home')
+ run(i,'pick old back back','home')
+ run(i,'pick light apply',i===6||i===8?'error':'restored')
+ assert(photos===(i===4?0:62),'photos')
+ if(i===4){assert($('return')&&cities===112,'empty restore');run(4,'home','home');assert($('save').disabled&&$('remove').disabled,'empty');continue}
+ run(i,'save photos back','home')
+ run(i,'save photos export',i===5?'error':'saved')
+ if(i!==5)assert(file.p===0,'no photo')
+ run(i,'save export',i===5?'error':'saved')
+ run(i,'remove '+(i===2?'return':'back'),'home')
+ let pre='remove '+(i===2?'':'backup ')
+ if(i===5){run(i,'remove backup','error');assert(cities===118&&!current(),'blocked');continue}
+ run(i,pre+'erase','confirm');assert(cities===118,'early')
+ run(i,pre+'return','home');assert(cities===118,'cancel')
+ run(i,pre+'wait erase',i===7?'error':'deleted')
+ assert(cities===(i===7?118:0),'delete')
+ }
+ run(0,'remove backup wait erase pick own apply return','home');assert(current()&&cities===118&&photos===62,'recovery')
+ run(0,'pro data save export return pro','pro');assert(!v.querySelector('.mark'),'cleared')
+ run(0,'pick old apply undo','home');assert(cities===118,'undo')
+ run(0,'pick old apply return pick safe apply return','home');assert(cities===118,'guard')
+ for(let j=0;j<3;j++){run(0,'auto history ver'+j+' back ver'+j+' apply undo','home')}
+ run(0,'save photos export return remove backup return','home');assert(current(),'protected')
+ run(0,'remove backup','confirm');exitSheet();assert(page==='home'&&cities===118,'dismiss')
+ }catch(e){failures.add(e.message)}
+ scene.selectedIndex=0;reset()
+ parent.document.querySelector('output').innerText+=innerWidth+' '+steps+' '+JSON.stringify([...failures])+' / '
+ })
+}
+
+</script></body></html>
