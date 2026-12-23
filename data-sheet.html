@@ -1,0 +1,94 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#040508"><title>Travel Lights · Данные и Страны</title>
+<style>
+@font-face{font-family:Manrope;src:url(manrope.woff2);font-weight:200 800;font-display:swap}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#040508;color:#f2f4f8;font:500 15px Manrope,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(18px + env(safe-area-inset-bottom))}
+button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+header,footer{max-width:393px;margin:auto;padding:10px 16px;text-align:center}
+nav,select{background:#191c26;border-radius:32px}
+nav{display:flex;padding:4px}nav button{flex:1;height:38px;border-radius:24px;color:#c5c9d6}
+nav [aria-pressed=true]{background:#393945;box-shadow:inset 0 0 0 1px #ffffff20;color:white}
+label{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:13px;color:#c5c9d6}
+select{max-width:70%;color:white;padding:8px 12px;font-size:14px;color-scheme:dark}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,393px));gap:18px;justify-content:center}
+section{container-type:inline-size}
+aside,footer{font-size:13px;color:#afb4c5}aside{padding:10px 20px 12px;display:flex;justify-content:space-between}
+article,dialog{background:linear-gradient(166deg,#191c26 0px,#0f1119 115px,#06070b 295px);border-radius:26px 26px 0 0;box-shadow:inset 0 1px 0 #e1e4ff26,0 -10px 24px #02030842;padding:0 20px 22px}
+article:before,dialog:before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:#ffffff47;margin:auto;position:relative;top:9.5px;margin-bottom:51px}
+h2{font:700 clamp(22px,6.5cqw,26px)/1.13 Manrope,system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 8px;position:relative;bottom:10px}
+p{font-size:clamp(15px,4cqw,16px);font-weight:500;line-height:1.4;color:#c5c9d6;text-wrap:balance;min-height:2lh;position:relative;bottom:6px;margin:0 0 12px}
+.primary,.plain,.row{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;border-radius:999px;font-size:16px;font-weight:600}
+.primary{color:#040508;background:#f2f4f8;box-shadow:inset 0 1px 0 #ffffff40}
+button:active{opacity:.72}svg{display:block;width:18px;height:18px;flex:none}
+.row{justify-content:flex-start;gap:12px;border-radius:0;font-size:15px}.row svg,.status svg{width:22px;height:22px}
+.danger{color:#ff858e}.card,.status{background:#ffffff0b;border-radius:18px;padding:0 14px;margin-top:14px}
+.status{display:flex;gap:10px;align-items:center;padding:12px 14px;margin:0 0 16px;font-size:14px}
+.status svg{color:#c4acff}.warn svg{color:#ffcd83}
+.row+.row,.mini+.mini{border-top:1px solid #ffffff15}
+.mini{display:flex;justify-content:space-between;padding:10px 0;font-size:14px}
+dialog{margin:auto auto 0;color:inherit;width:min(100%,393px);max-width:100%;max-height:92dvh;border:0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+dialog::backdrop{background:#000a}dialog[open]{animation:rise 340ms cubic-bezier(.333333,1,.666667,1)}
+@keyframes rise{from{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+@media(max-width:759px){main{grid-template-columns:min(100%,430px);gap:0}}
+@media(max-height:700px){h2{font-size:22px;bottom:4px;margin-bottom:6px}p{bottom:3px}.primary{height:48px}article:before{margin-bottom:39px}article{padding-bottom:14px}aside{padding-block:6px 9px}}
+.short{display:none}@container(max-width:365px){.short{display:inline}.long{display:none}article{padding-inline:16px}}
+</style><body><header><nav id="variants" aria-label="Вариант данных"></nav><label>Состояние<select id="scene" aria-label="Состояние"><option>Пустой профиль</option><option>Нет копии</option><option>Копия сегодня</option><option>Копия без фото</option><option>Прошёл месяц</option><option>Большая копия</option><option>После восстановления</option></select></label></header>
+<main><section><aside>Страны<span>Образец</span></aside><article><h2>Где вы уже были?</h2><p>Добавьте город и год поездки — страна загорится на <span class="long">вашем </span>глобусе.</p><button class="primary" data-act="country"><svg viewBox="0 0 28 28"><path fill="currentColor" fill-rule="evenodd" d="M14 24.5s8.17-7.23 8.17-13.42a8.17 8.17 0 0 0-16.33 0C5.83 17.27 14 24.5 14 24.5zM14 14a2.92 2.92 0 1 0 0-5.83 2.92 2.92 0 0 0 0 5.83z"/></svg>Добавить первый город</button></article></section>
+<section><aside>Данные<span id="caption"></span></aside><article id="view"></article></section></main>
+<footer>Демонстрация · Файлы и поездки не меняются</footer><dialog aria-labelledby="title" id="sheet"></dialog><script>
+const paths={"save":"M14 4.5v12M9 11.5l5 5 5-5M5 17.5v3A2.5 2.5 0 0 0 7.5 23h13a2.5 2.5 0 0 0 2.5-2.5v-3","restore":"M5.5 14a8.5 8.5 0 1 0 2.5-6M5 4.5V9h4.5M14 9.5V14l3 2","trash":"M5 8h18M11 8V5.5h6V8M7.5 8l1 14a2 2 0 0 0 2 1.8h7a2 2 0 0 0 2-1.8l1-14M12 12.5v7M16 12.5v7"}, $=id=>document.getElementById(id), v=$('view'), d=$('sheet'), scene=$('scene')
+Object.assign(paths,{back:'M17.5 5.83l-8.17 8.17 8.17 8.17',file:'M7 3.5h9l5.5 5.5v15H7z M16 4v5.5h5 M11 14h6m-6 4h4',ok:'M5 14l6 6L23 7',time:'M14 4a10 10 0 1 1-.01 0M14 8v6l4 2'})
+
+let mode=({a:0,b:1,c:2})[location.hash.slice(1)]??1,n=0,stage='',tim,expanded=false
+const svg=k=>'<svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+(k==='back'?2.2:1.9)+'"><path d="'+paths[k]+'"/></svg>'
+const btn=(a,t,c='plain')=>'<button class="'+c+'" data-act="'+a+'">'+t+'</button>'
+const row=(k,t,desc='')=>btn(k,'<i>'+svg(k)+'</i><span>'+t+(desc?'<small>'+desc+'</small>':'')+'</span>','row '+(k==='trash'?'danger':''))
+const card=(s,c='')=>'<div class="card '+c+'">'+s+'</div>'
+
+function render(){
+ n=scene.selectedIndex
+ $('variants').innerHTML=['А','Б','В'].map((t,i)=>'<button data-mode="'+i+'" aria-pressed="'+(mode===i)+'">'+t+'</button>').join('')
+ $('caption').textContent=['А · Статус в заголовке','Б · Статус в тексте','В · Отдельная строка'][mode]
+ const state=['Поездок пока нет','Копии пока нет','Копия сохранена','Копия без фото','Копии уже месяц','Копия весит 168 МБ','Поездки восстановлены'][n]
+ const info=['Выберите файл Travel Lights, чтобы вернуть свои поездки.','Сохраните поездки и фотографии в «Файлы» на телефоне.','Сегодня в 14:32 вы сохранили 118 городов и 62 фотографии.','Все 62 фотографии остались только на этом телефоне.','Сохраните новые поездки и фото в свежую копию.','Для переноса сохраните поездки без фотографий.','Сохраните новую копию после переноса поездок.'][n]
+ const brief=['Уже есть копия? Верните поездки из приложения «Файлы».','Копии пока нет. Сохраните поездки и фото в «Файлы».','Копия с фото сохранена сегодня в 14:32. В ней 118 городов.','Копия без фото. Снимки остались только на телефоне.','Копии уже месяц. Сохраните новые поездки и фото.','Копия весит 168 МБ. Для переноса сохраните её без фото.','Поездки восстановлены. Сохраните новую копию.'][n]
+ const key=n?'save':'restore'
+ const title=mode===0?state:mode===1?'Данные':'Резервная копия'
+ const status=mode===2?'<div class="status '+([3,4,5].includes(n)?'warn':'')+'">'+svg(n===2?'ok':n===4?'time':'file')+state+'</div>':''
+ v.innerHTML='<h2>'+title+'</h2><p>'+(mode===1?brief:info)+'</p>'+status+mainBtn(key,svg(key)+(n?(n===5?'Сохранить без фото':n===4?'Обновить копию':'Сохранить копию'):'Восстановить из копии'))+(n?card(row('restore','Восстановить из копии')+row('trash','Удалить данные')):'')
+}
+function size(){return !n?'меньше 1 МБ':n===5?'168 МБ':'24,8 МБ'}
+function show(t,p,html='',cancel='Отмена'){
+ d.innerHTML='<h2 id="title">'+t+'</h2><p>'+p+'</p>'+html+btn('close',cancel);if(!d.open)d.showModal();d.scrollTop=0
+}
+const mainBtn=(a,t)=>btn(a,t,'primary'), danger=(a,t)=>btn(a,t,'plain danger')
+const mini=(a,b)=>'<div class="mini"><span>'+a+'</span><b>'+b+'</b></div>'
+function action(a){
+ if(a==='country')return show('Страны','Шторка показана для сравнения. Добавление городов доступно в приложении.','','Готово')
+ if(a==='save'&&n===5)a='lite'
+
+ clearTimeout(tim)
+ if(a==='close')return d.close()
+ if(a==='back')return show('Профиль','В этом сравнении доступен только раздел «Данные». Выберите вариант внизу экрана.','','Вернуться к данным')
+ 
+ if(a==='save')return show('Сохранить копию',n===5?'Лимит восстановления на iPhone — 150 МБ. Для переноса поездок выберите копию без фото. Сами снимки сохраните отдельно.':'Полная копия включает поездки и фотографии. В облегчённой версии фотографий нет.',mainBtn(n===5?'lite':'full',n===5?'Без фото · 1,2 МБ':'С фото · '+size())+btn(n===5?'full':'lite',n===5?'Полная копия · 168 МБ':'Без фото · 1,2 МБ')+btn('fail','Показать ошибку подготовки'))
+ if(a==='fail')return show('Не удалось создать копию','Проверьте свободное место на телефоне и попробуйте ещё раз. Данные не изменились.',mainBtn('save','Повторить'))
+ if(a==='full'||a==='lite'){stage=a;return show('Сохранить в «Файлы»','Демонстрация системного меню. В приложении здесь выбирают папку для файла travel-lights-2026-12-23'+(a==='lite'?'-без-фото':'')+'.json.',mainBtn('sent','Имитировать отправку'))}
+ if(a==='sent')return show('Файл на месте?','Проверьте выбранную папку в «Файлах». Отправка через меню «Поделиться» сама по себе не подтверждает сохранение.',mainBtn('saved','Да, файл на месте'),'Не вижу файл')
+ if(a==='sent'||a==='saved'){if(n){scene.selectedIndex=stage==='lite'?3:2;render()}return show(stage==='lite'?'Копия без фото сохранена':'Копия сохранена','Демонстрация завершена. Файл не создавался.','','Готово')}
+ if(a==='restore')return show('Выбор файла','Выберите пример для проверки восстановления. Реальные файлы не открываются.',mainBtn('valid','Полная копия · 24,8 МБ')+btn('small','Меньше поездок · без фото')+btn('broken','Повреждённый файл')+btn('large','Большой файл · 168 МБ'))
+ if(a==='broken'||a==='large')return show(a==='broken'?'Не удалось прочитать файл':'Копия превышает 150 МБ',a==='broken'?'Выберите другой JSON-файл Travel Lights. Данные на телефоне не изменились.':'На iPhone этот файл восстановить нельзя. Выберите меньшую копию или версию без фото.',mainBtn('restore','Другой файл'))
+ if(a==='valid'||a==='small'){stage=a;let less=a==='small';return show(n?'Заменить данные копией?':'Восстановить поездки?',n?'Данные из файла заменят текущие записи на телефоне.':'Проверьте содержимое файла перед восстановлением.',mini('На телефоне',n?'34 страны · 118 городов':'Нет поездок')+mini('В файле',less?'28 стран · 96 городов':'34 страны · 118 городов')+mini('Фотографии',less?'Без фото':'62 фото')+(less&&n?'<p class="danger">В файле на 6 стран и 22 города меньше. Фотографии стран, которых в нём нет, будут удалены.</p>':'')+mainBtn(n?(less?'fewer':'safe'):'run','Продолжить'))}
+ if(a==='fewer')return show('В файле меньше данных','После замены часть поездок и фото исчезнет с телефона. Продолжить?',danger('safe','Продолжить замену'))
+ if(a==='safe')return show('Сохраните текущие поездки','Перед заменой сохраните копию того, что сейчас на телефоне.',mainBtn('check','Сохранить в «Файлы»')+btn('skip','Не удалось сохранить'))
+ if(a==='check')return show('Копия на месте?','Проверьте файл перед заменой данных.',mainBtn('run','Да, восстановить'))
+ if(a==='skip')return show('Восстановить без копии?','Вы не сможете отменить замену.',danger('run','Восстановить без копии'))
+ if(a==='run'){show('Восстанавливаем копию','Проверяем файл…');tim=setTimeout(()=>{if(d.open){scene.selectedIndex=6;render();show('Копия восстановлена',stage==='small'?'28 стран · 96 городов. Демонстрация.':'34 страны · 118 городов. Демонстрация.','','Готово')}},800);return}
+ if(a==='trash')return show('Удалить все данные?','Страны, города, места, фото, дом и имя удалятся с этого телефона насовсем. Сначала сохраните копию.',mainBtn('save','Сначала сохранить копию')+danger('wipe','Удалить всё'))
+ if(a==='wipe')return show('Демонстрация удаления','Ничего не удалено. Это только пример подтверждения.','','Готово')
+}
+document.onclick=e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.mode!=null){mode=+b.dataset.mode;history.replaceState(null,'','#'+['a','b','c'][mode]);expanded=false;render()}else action(b.dataset.act)}
+scene.onchange=()=>{expanded=false;render()};d.onclose=()=>clearTimeout(tim);render()
+</script>
