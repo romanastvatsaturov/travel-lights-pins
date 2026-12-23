@@ -1,0 +1,104 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#040508"><title>Travel Lights · Автокопии</title>
+<style>
+@font-face{font-family:Manrope;src:url(manrope.woff2);font-weight:200 800;font-display:swap}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#040508;color:#f2f4f8;font:500 15px Manrope,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(18px + env(safe-area-inset-bottom))}
+button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+header,footer{max-width:393px;margin:auto;padding:10px 16px;text-align:center}
+nav,select{background:#191c26;border-radius:32px}
+nav{display:flex;padding:4px}nav button{flex:1;height:38px;border-radius:24px;color:#c5c9d6}
+nav [aria-pressed=true]{background:#393945;box-shadow:inset 0 0 0 1px #ffffff20;color:white}
+label{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:13px;color:#c5c9d6}
+select{max-width:70%;color:white;padding:8px 12px;font-size:14px;color-scheme:dark}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,393px));gap:18px;justify-content:center}
+section{container-type:inline-size}
+aside,footer{font-size:13px;color:#afb4c5}aside{padding:10px 20px 12px;display:flex;justify-content:space-between}
+article,dialog{background:linear-gradient(166deg,#191c26 0px,#0f1119 115px,#06070b 295px);border-radius:26px 26px 0 0;box-shadow:inset 0 1px 0 #e1e4ff26,0 -10px 24px #02030842;padding:0 20px 22px}
+article:before,dialog:before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:#ffffff47;margin:auto;position:relative;top:9.5px;margin-bottom:51px}
+h2{font:700 clamp(22px,6.5cqw,26px)/1.13 Manrope,system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 8px;position:relative;bottom:10px}
+p{font-size:clamp(15px,4cqw,16px);font-weight:500;line-height:1.4;color:#c5c9d6;text-wrap:balance;min-height:2lh;position:relative;bottom:6px;margin:0 0 12px}
+.primary,.plain,.row{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;border-radius:999px;font-size:16px;font-weight:600}
+.primary{color:#040508;background:#f2f4f8;box-shadow:inset 0 1px 0 #ffffff40}
+button:active{opacity:.72}svg{display:block;width:18px;height:18px;flex:none}
+.row{justify-content:flex-start;gap:12px;border-radius:0;font-size:15px}.row svg,.status svg{width:22px;height:22px}
+.danger{color:#ff858e}.card,.status{background:#ffffff0b;border-radius:18px;padding:0 14px;margin-top:14px}
+.status{display:flex;gap:10px;align-items:center;padding:12px 14px;margin:0 0 16px;font-size:14px}
+.status svg{color:#c4acff}.warn svg{color:#ffcd83}
+.row+.row,.mini+.mini{border-top:1px solid #ffffff15}
+.mini{display:flex;justify-content:space-between;padding:10px 0;font-size:14px}
+dialog{margin:auto auto 0;color:inherit;width:min(100%,393px);max-width:100%;max-height:92dvh;border:0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+dialog::backdrop{background:#000a}dialog[open]{animation:rise 340ms cubic-bezier(.333333,1,.666667,1)}
+@keyframes rise{from{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+@media(max-width:759px){main{grid-template-columns:min(100%,430px);gap:0}}
+@media(max-height:700px){h2{font-size:22px;bottom:4px;margin-bottom:6px}p{bottom:3px}.primary{height:48px}article:before{margin-bottom:39px}article{padding-bottom:14px}aside{padding-block:6px 9px}}
+.short{display:none}@container(max-width:365px){.short{display:inline}.long{display:none}article{padding-inline:16px}}
+
+body{max-width:430px;margin:auto;min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 75% 35%,#141727,transparent 58%),#040508}
+header{width:100%;margin:0 auto 28px}section{margin-top:auto}article{min-height:320px}header{margin-bottom:0} .mini{font-size:14px} .mini b{max-width:60%}nav button{font-size:14px}
+nav+nav{margin-top:10px}label{padding:4px}aside{color:#cbc1ed}
+.card{margin:0 0 16px}.mini{gap:10px;align-items:center}.mini b{text-align:right}
+.row{height:auto;min-height:54px}.row b{margin-left:auto;color:#c5c9d6;font-size:13px}
+.warn{color:#ffcb90}footer{margin:0 auto}small{display:block;color:#aeb2c4;margin:14px auto 0;font-size:13px}
+button:focus-visible,select:focus-visible{outline:2px solid #bc9eff}
+@media(prefers-reduced-motion:no-preference){article{animation:rise 340ms cubic-bezier(.333333,1,.666667,1)}}
+</style><body><header>
+<nav id="m" aria-label="Вариант"></nav><nav id="f" aria-label="Экран"></nav>
+<label>Сценарий<select id="scene"></select></label>
+<small id="desc"></small></header><section><aside><span>Данные</span><span id="step"></span></aside><div id="view"></div></section>
+<footer>Демо · Файлы не создаются и не отправляются</footer>
+<script>
+const paths={"save":"M14 4.5v12M9 11.5l5 5 5-5M5 17.5v3A2.5 2.5 0 0 0 7.5 23h13a2.5 2.5 0 0 0 2.5-2.5v-3","restore":"M5.5 14a8.5 8.5 0 1 0 2.5-6M5 4.5V9h4.5M14 9.5V14l3 2","trash":"M5 8h18M11 8V5.5h6V8M7.5 8l1 14a2 2 0 0 0 2 1.8h7a2 2 0 0 0 2-1.8l1-14M12 12.5v7M16 12.5v7"}, $=id=>document.getElementById(id), v=$('view'), d=$('sheet'), scene=$('scene')
+Object.assign(paths,{back:'M17.5 5.83l-8.17 8.17 8.17 8.17',file:'M7 3.5h9l5.5 5.5v15H7z M16 4v5.5h5 M11 14h6m-6 4h4',ok:'M5 14l6 6L23 7',time:'M14 4a10 10 0 1 1-.01 0M14 8v6l4 2'})
+
+const svg=k=>'<svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+(k==='back'?2.2:1.9)+'"><path d="'+paths[k]+'"/></svg>'
+const btn=(a,t,c='plain')=>'<button class="'+c+'" data-act="'+a+'">'+t+'</button>'
+
+
+const names=['На телефоне','Телефон и файл','Личное облако']
+let m=({a:0,b:1,c:2})[location.hash.slice(1)]??1,f=0,n=1,screen='',enabled=[true,true,true]
+scene.innerHTML=['Без изменений','Добавлен город','Добавлено фото','Нет интернета','Мало места','Новый iPhone'].map(s=>'<option>'+s+'</option>').join('')
+scene.selectedIndex=n
+const main=(k,t,i='save')=>btn(k,svg(i)+t,'primary')
+const list=(...rows)=>'<div class="card">'+rows.map(([t,u,w])=>'<div class="mini"><span>'+t+'</span><b class="'+(w?'warn':'')+'">'+u+'</b></div>').join('')+'</div>'
+function draw(a=''){
+ screen=a
+ for(let [id,arr,ix] of [['m',['А','Б','В'],m],['f',['Обзор','Настройка','Возврат'],f]])$(id).innerHTML=arr.map((t,i)=>'<button data-act="'+id+i+'" aria-pressed="'+(i===ix)+'">'+t+'</button>').join('')
+ $('desc').textContent='АБВ'[m]+' · '+names[m]
+ $('step').textContent=['Автокопии','Настройка','Восстановление'][f]
+ const cloud=m===2,off=!enabled[m],net=n===3,low=n===4,fresh=n===5,photo=n===2
+ const output=(title,p,content)=>{v.innerHTML='<article><h2>'+title+'</h2><p>'+p+'</p>'+content+'</article>'}
+ const back=btn('back','Назад'),copy=main('copy','Сохранить копию'),config=btn('settings','Настроить')
+ if(a==='copy')return output('Сохранить поездки?','Выберите «Сохранить в Файлы», затем папку в iCloud Drive.',list(['Города',n===1?'119':'118'],['Фотографии',photo?'63':'62'])+main('file','Сохранить с фото')+back)
+ if(a==='file')return output('Копия подготовлена','Выберите сохранённый файл, чтобы проверить его содержимое.',main('verified','Проверить файл','file')+btn('back','Завершить без проверки'))
+ if(a==='verified')return output('Копия проверена','В этом примере файл читается и содержит все поездки и фото.',main('back','Готово','ok'))
+ if(a==='past'||a==='external')return output('Вернуть поездки?',fresh?'Копия от 16 декабря. На этом iPhone поездок ещё нет.':'Перед заменой сохраним текущие данные для отмены.',list(['Города',fresh?'118':(n===1?'119':'118')+' → 118'],['Фото',a==='past'?'Без изменений':'62'])+main('done',fresh?'Восстановить':'Заменить данные','restore')+btn('back','Отмена'))
+ if(a==='done')return output('Поездки восстановлены',fresh?'На новом телефоне доступны 118 городов.':'До выхода из шторки можно отменить замену.',main('back','Готово','ok')+(fresh?'':btn('undo','Отменить замену')))
+ if(a==='undo')return output('Всё как раньше','Вернули поездки, которые были на телефоне до замены.',main('back','Готово','ok'))
+ if(a==='disable')return output('Остановить автокопии?','Уже созданные версии останутся до конца срока хранения.',main('switch','Остановить','time')+btn('back','Отмена'))
+ if(f===1)return output(names[m],['Сохраняем историю поездок на этом устройстве. Фото не дублируем.','Храним историю поездок и напоминаем обновить файл с фото.','Отправляем изменения при открытом приложении с вашего согласия.'][m],list(['Автокопии',off?'Выкл.':'Вкл.'],['Хранение',cloud?'7 дней':'До 3 версий · 7 дней'],['Фото',cloud?'В облаке':'Только в файле'].map((x,i)=>m===0&&i?'Вне истории':x),...(m===1?[['Напоминание','Через 7 дней¹']]:[]))+main(off?'switch':'disable',off?'Включить':'Приостановить','time')+(m===1?'<small>¹ При открытии, если появились изменения.</small>':'')+btn('backHome','К обзору'))
+ if(f===2||fresh){
+ if(low)return output('Мало места','Для безопасной замены нужно место под текущие поездки. Ничего не изменено.',btn('settings','Настройки копий'))
+ if(fresh||cloud&&net)return output(fresh?'Новый iPhone':'Облако недоступно',cloud?(net?'Подключитесь к сети или выберите файл.':'После входа можно вернуть поездки и фото из облака.'):'Локальная история осталась на старом телефоне. Нужен сохранённый файл.',(cloud&&!net?main('external','Вернуть из облака','restore'):'')+main('external','Выбрать файл','file'))
+ return output('Вернуть поездки',cloud?'Выберите версию из облака или файл.':'История возвращает поездки. Для восстановления фото нужен файл.',list(['16 декабря · 18:20','118 городов'],['Фото',cloud?'62':'Вне истории'])+main(cloud?'external':'past','Вернуть эту версию','restore')+btn('external','Выбрать файл'))
+ }
+ if(off)return output('Автокопии выключены','Можно сохранить файл вручную или снова включить автокопии.',copy+config)
+ if(low)return output('Мало места','Новая копия не создана. Предыдущая версия доступна.',list(['Последняя версия','16 декабря'])+config)
+ if(cloud)return output(net?'Ожидаем сеть':n?'Копия обновлена':'Всё сохранено',net?'Продолжим при следующем открытии с интернетом.':'После входа поездки и фото доступны на другом устройстве.',list(['В облаке',net?'16 декабря':'Сегодня, 14:32'],['Фото',net?'В очереди':photo?'63':'62'])+main('history','Посмотреть копии','time')+config)
+ let summary=list(['История поездок',photo||!n?'16 декабря':'Сегодня, 14:32'],[m?'Файл с фото':'Фотографии',m?'16 декабря':'Вне истории'])
+ if(!m)return output(photo?'Фото вне истории':n?'Поездки сохранены':'Изменений нет','История доступна только здесь. Сохраните файл для переноса.',summary+main('history','Посмотреть историю','time')+config)
+ return output(n?'Обновить копию?':'Копия актуальна',!n?'После проверки файла новых поездок и фото не было.':photo?'В последней копии нет нового фото. Добавьте его в файл.':net?'Есть изменения. Можно сохранить файл на iPhone без интернета.':'Новый город уже в истории. Обновите файл для переноса на другой iPhone.',summary+(n?copy:main('history','Посмотреть историю','time'))+config)
+}
+scene.onchange=()=>{n=scene.selectedIndex;f=0;draw()}
+document.onclick=e=>{let a=e.target.closest('button')?.dataset.act;if(!a)return
+ if(/^m[012]$/.test(a)){m=+a[1];history.replaceState(null,'','#'+'abc'[m])}
+ else if(/^f[012]$/.test(a))f=+a[1]
+ else if(a==='settings')f=1
+ else if(a==='history')f=2
+ else if(a==='switch')enabled[m]=!enabled[m]
+ else if(a==='backHome')f=0
+ else if(a!=='back')return draw(a)
+ draw()
+}
+draw()</script>
