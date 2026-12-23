@@ -1,0 +1,157 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#040508"><title>Travel Lights · Данные · Travel Lights</title>
+<style>
+@font-face{font-family:Manrope;src:url(manrope.woff2);font-weight:200 800;font-display:swap}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#040508;color:#f2f4f8;font:500 15px Manrope,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(18px + env(safe-area-inset-bottom))}
+button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+header,footer{max-width:393px;margin:auto;padding:10px 16px;text-align:center}
+nav,select{background:#191c26;border-radius:32px}
+nav{display:flex;padding:4px}nav button{flex:1;height:38px;border-radius:24px;color:#c5c9d6}
+nav [aria-pressed=true]{background:#393945;box-shadow:inset 0 0 0 1px #ffffff20;color:white}
+label{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:13px;color:#c5c9d6}
+select{max-width:70%;color:white;padding:8px 12px;font-size:14px;color-scheme:dark}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,393px));gap:18px;justify-content:center}
+section{container-type:inline-size}
+aside,footer{font-size:13px;color:#afb4c5}aside{padding:10px 20px 12px;display:flex;justify-content:space-between}
+article,dialog{background:linear-gradient(166deg,#191c26 0px,#0f1119 115px,#06070b 295px);border-radius:26px 26px 0 0;box-shadow:inset 0 1px 0 #e1e4ff26,0 -10px 24px #02030842;padding:0 20px 22px}
+article:before,dialog:before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:#ffffff47;margin:auto;position:relative;top:9.5px;margin-bottom:51px}
+h2{font:700 clamp(22px,6.5cqw,26px)/1.13 Manrope,system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 8px;position:relative;bottom:10px}
+p{font-size:clamp(15px,4cqw,16px);font-weight:500;line-height:1.4;color:#c5c9d6;text-wrap:balance;min-height:2lh;position:relative;bottom:6px;margin:0 0 12px}
+.primary{color:#040508;background:#f2f4f8;box-shadow:inset 0 1px 0 #ffffff40}
+button:active{opacity:.72}svg{display:block;width:18px;height:18px;flex:none}
+@keyframes rise{from{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+@media(max-width:759px){main{grid-template-columns:min(100%,430px);gap:0}}
+@media(max-height:700px){h2{font-size:22px;bottom:4px;margin-bottom:6px}p{bottom:3px}.primary{height:48px}article:before{margin-bottom:39px}article{padding-bottom:14px}aside{padding-block:6px 9px}}
+.short{display:none}@container(max-width:365px){.short{display:inline}.long{display:none}article{padding-inline:16px}}
+
+:root{--tile:#23262d;--danger:#ff6b6b;--ink:#f2f4f8;--line:#ffffff13;--height:52px;color-scheme:dark}
+@media(max-height:700px){:root{--height:48px}}
+article{overflow:hidden}
+header{max-width:822px;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 10px 6px}
+nav button{font-size:14px;min-height:40px}
+select{max-width:62%;font-size:14px;padding:10px 12px}
+label{margin:0;color:#afb4c5;font-size:14px;gap:6px}
+header>div,header label,nav,select{min-width:0}header>div{display:flex;gap:8px}header label{flex:1}
+#reset{width:44px;height:44px;border-radius:22px;background:#191c26;display:grid;place-items:center}
+#reset svg{width:22px;height:22px}
+aside span:last-child{color:#c6b0fa}
+article .primary,article .second,article .destruct{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-size:16px;font-weight:600;min-height:var(--height);padding:8px 12px;width:100%;text-align:center}
+article .second,.tile,.info{background:var(--tile);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+article .destruct{background:var(--danger);color:#110708}
+article>*+button,article>*+.tile,article>*+.info{margin-top:10px}
+article p+button,article p+.tile,article p+.info{margin-top:0}
+article .info+button,article .primary+.tile,article .tile+button,article .tile+.tile,article .info+.tile{margin-top:16px}
+.tile,.info{border-radius:22px;overflow:hidden}
+.tile button,.line{display:flex;align-items:center;text-align:left;width:100%;gap:12px;min-height:56px;padding:10px 16px;font-weight:600;font-size:16px;position:relative}
+.tile button+button:before,.line+.line:before{content:'';position:absolute;top:0;left:50px;right:0;height:1px;background:var(--line)}
+.line+.line:before{left:16px}
+.tile svg{width:22px;height:22px}
+.tile .remove{color:var(--danger)}
+.tile span{flex:1}
+.tile small{display:block;color:#c5c9d6;font-size:13px;font-weight:500;margin-top:3px}
+.tile .arrow{color:#9399a8;width:14px;height:16px}
+.tile button:active{background:#ffffff08}
+.line{font-size:14px;justify-content:space-between;min-height:43px;color:#c5c9d6;gap:5px}
+.line b{color:#f2f4f8;text-align:right;font-weight:600}
+.line b.warn{color:#ffcb90}
+#view article{animation:appear .34s cubic-bezier(.333,1,.667,1)}
+@keyframes appear{from{opacity:.55;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){#view article{animation:none}}
+#view{overflow:hidden}
+h2:focus{outline:none}
+.ref .primary{cursor:default}
+footer{padding-top:18px;line-height:1.55}
+@media(min-width:760px){#examples{display:flex;flex-direction:column;gap:8px}#examples .ref{display:block!important}#examples .ref.chosen aside{color:#eee4ff}#examples .chosen aside span:last-child:before{content:'✓  '}#work{position:sticky;top:8px;align-self:start}}
+@media(max-width:759px){header{grid-template-columns:minmax(0,1fr);gap:6px;padding:8px 14px 0;max-width:430px}.ref:not(.chosen){display:none}header label{padding-left:6px}#examples.none{display:none}}
+@media(min-width:760px){main.solo{grid-template-columns:min(100%,393px)}#examples.none{display:none}}
+@container(max-width:350px){.tile button{font-size:15px;gap:9px;padding-inline:12px}article .primary,article .second,article .destruct{font-size:15px}}
+</style><body>
+<header><nav id="refs" aria-label="Образец"></nav><div><label>Сценарий<select id="scene"></select></label><button id="reset" aria-label="Начать заново"></button></div></header>
+<main><section id="examples" aria-label="Образцы шторок"></section>
+<section id="work"><aside><span>Данные</span><span id="step"></span></aside><div id="view" aria-live="polite"></div></section></main>
+<footer>Демонстрация · Файлы и поездки не меняются</footer>
+<script>
+const paths={"save":"M14 4.5v12M9 11.5l5 5 5-5M5 17.5v3A2.5 2.5 0 0 0 7.5 23h13a2.5 2.5 0 0 0 2.5-2.5v-3","restore":"M5.5 14a8.5 8.5 0 1 0 2.5-6M5 4.5V9h4.5M14 9.5V14l3 2","trash":"M5 8h18M11 8V5.5h6V8M7.5 8l1 14a2 2 0 0 0 2 1.8h7a2 2 0 0 0 2-1.8l1-14M12 12.5v7M16 12.5v7"}, $=id=>document.getElementById(id), v=$('view'), d=$('sheet'), scene=$('scene')
+Object.assign(paths,{back:'M17.5 5.83l-8.17 8.17 8.17 8.17',file:'M7 3.5h9l5.5 5.5v15H7z M16 4v5.5h5 M11 14h6m-6 4h4',ok:'M5 14l6 6L23 7',time:'M14 4a10 10 0 1 1-.01 0M14 8v6l4 2'})
+
+const svg=k=>'<svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+(k==='back'?2.2:1.9)+'"><path d="'+paths[k]+'"/></svg>'
+
+Object.assign(paths,{flag:'M6.42 24.5V4.67M6.42 5.25c4.67-2.33 8.17 2.33 13.42 0v10.5c-5.25 2.33-8.75-2.33-13.42 0',arrow:'M10 5l9 9-9 9',layers:'M3 9l11-6 11 6-11 6zM3 14l11 6 11-6M3 19l11 6 11-6',bell:'M5 20h18l-2-4v-5a7 7 0 0 0-14 0v5zM11 23q3 4 6 0',folder:'M3 7q0-2 2-2h6l3 3h9q2 0 2 2v11q0 2-2 2H5q-2 0-2-2z'})
+const pin='<svg viewBox="0 0 28 28"><path fill="currentColor" fill-rule="evenodd" d="M14 24.5s8.17-7.23 8.17-13.42a8.17 8.17 0 0 0-16.33 0C5.83 17.27 14 24.5 14 24.5zM14 14a2.92 2.92 0 1 0 0-5.83 2.92 2.92 0 0 0 0 5.83z"/></svg>'
+const route='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="4" cy="16" r="2"/><circle cx="16" cy="4" r="2"/><path d="M6 16h7a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h7"/></svg>'
+const refs=[
+ ['Страны','Где вы уже были?','Добавьте город и год поездки — страна загорится на вашем глобусе.','Добавьте город и год поездки — страна загорится на глобусе.',pin,'Добавить первый город'],
+ ['Путь','Здесь появится ваш путь','Оживите историю путешествий — посмотрите, как открывался ваш мир.','Посмотрите, как год за годом вы открывали мир.',route,'Начать свой путь'],
+ ['Планы','Куда хотите поехать?','Выберите страны мечты — на глобусе появятся маршруты из вашего дома.','Выберите страны мечты — увидите маршруты из дома.',svg('flag'),'Выбрать страны']]
+function compare(i){
+ $('refs').innerHTML=['Страны','Путь','Планы','Скрыть'].map((t,j)=>'<button data-ref="'+j+'" aria-pressed="'+(i===j)+'">'+t+'</button>').join('')
+ $('examples').className=i===3?'none':''
+ document.querySelector('main').className=i===3?'solo':''
+ $('examples').innerHTML=refs.map(([name,t,p,short,ico,act],j)=>'<div class="ref '+(i===j?'chosen':'')+'"><aside><span>'+name+'</span><span>Образец</span></aside><article><h2>'+t+'</h2><p><span class="long">'+p+'</span><span class="short">'+short+'</span></p><div class="primary">'+ico+act+'</div></article></div>').join('')
+}
+const cases=['Копия устарела','Копии нет','Копия актуальна','Без фото','Пустой профиль','Большая копия','Ошибка сохранения','Не хватает места','Сбой удаления','Новое фото','Новый iPhone']
+scene.innerHTML=cases.map(t=>'<option>'+t+'</option>').join('')
+$('reset').innerHTML=svg('restore')
+let n,empty,good,lite,partial,protect,enabled,snooze,kind,old,photoCount,cityCount,restored
+const button=(a,t,c='second',k='')=>'<button data-a="'+a+'" class="'+c+'">'+(k?svg(k):'')+t+'</button>'
+const prime=(a,t,k)=>button(a,t,'primary',k)
+const row=(a,t,k,s='')=>'<button data-a="'+a+'" class="'+(k==='trash'?'remove':'')+'">'+svg(k)+'<span>'+t+(s?'<small>'+s+'</small>':'')+'</span>'+(k==='trash'?'':svg('arrow').replace('<svg','<svg class="arrow"'))+'</button>'
+const tile=(...r)=>'<div class="tile">'+r.join('')+'</div>'
+const info=(...r)=>'<div class="info">'+r.map(([a,b,w])=>'<div class="line"><span>'+a+'</span><b class="'+(w?'warn':'')+'">'+b+'</b></div>').join('')+'</div>'
+const cancel=button('home','Отмена'),finish=prime('home','Готово','ok'),back=a=>button(a,'Назад','second','back')
+function show(step,t,p,html){
+ $('step').textContent=step;v.innerHTML='<article><h2 tabindex="-1">'+t+'</h2><p>'+p+'</p>'+html+'</article>'
+ v.querySelector('h2').focus({preventScroll:true})
+ if($('work').getBoundingClientRect().top<0)$('work').scrollIntoView({block:'start'})
+}
+function reset(){
+ n=scene.selectedIndex;empty=n===4||n===10;good=n===2;partial=n===3;enabled=true;protect=false;restored=false;snooze=false;photoCount=empty?0:n===9?63:62;cityCount=empty?0:118
+ act(({save:'save',restore:'restore',auto:'auto',remove:'delete',remind:'remind'})[location.hash.slice(1)]||'home')
+}
+function act(a){
+ const note=empty?'Выберите копию из «Файлов», чтобы вернуть поездки.':good?'Копия проверена. С тех пор поездки и фото не менялись.':partial?'В копии нет фотографий. Обновите файл с фото.':restored?'Поездки восстановлены. Сохраните свежую копию.':n===1?'Копии пока нет. Сохраните поездки и фото в «Файлы».':n===9?'В копии нет нового фото. Обновите файл с поездками.':'В копии нет двух новых городов. Обновите файл с поездками.'
+ const save=prime('save','Сохранить копию','save'),restore=prime('restore','Восстановить из копии','restore')
+ const size=lite?'1,2 МБ':n===5?'168 МБ':'24,8 МБ'
+ const stats=info(['Города',cityCount],['Фотографии',photoCount])
+ if(a==='home'){
+ protect=false
+ return show('Обзор','Данные',note,(empty?restore:save)+tile((empty?'':row('restore','Восстановить из копии','restore'))+row('auto','Автокопии','layers',enabled?'История на устройстве':'Приостановлены')+(!empty?row('remind','Напоминание','bell',good?'Копия актуальна':snooze?'Через неделю':'В профиле'):''))
+ +tile(row('delete',empty?'Сбросить профиль':'Удалить данные','trash')))
+ }
+ if(a==='save'){lite=n===5;return act('compose')}
+ if(a==='toggle'){lite=!lite;return act('compose')}
+ if(a==='compose')return show('Сохранение','Сохранить поездки?',lite?'Фотографии останутся на устройстве. Сохраните их отдельно.':'В файл войдут поездки, места, фото и настройки профиля.',info(['Города',cityCount],['Фото',lite?'Без фото':photoCount,lite])+prime('send','Сохранить · '+size,'save')+(n===5?'':button('toggle',lite?'Включить фото':'Сохранить без фото'))+cancel)
+ if(a==='send')return show('Пример меню iPhone','Сохранить в «Файлы»','Выберите папку на iPhone или в iCloud Drive.',info(['Travel Lights · 23 декабря',size])+prime('sent','Сохранить','folder')+cancel)
+ if(a==='sent'&&(n===6||n===7))return show('Ошибка сохранения','Файл не сохранён','Выберите другую папку или освободите место.',prime('verify','Повторить в другой папке','folder')+cancel)
+ if(a==='sent'||a==='verify')return show('Проверка','Копия подготовлена','Выберите сохранённый файл, чтобы проверить его содержимое.',prime('choose','Проверить файл','file')+button('home','Завершить без проверки'))
+ if(a==='choose')return show('Пример выбора файла','Выберите копию','Проверка файла не изменит поездки на телефоне.',tile(row('checked','Travel Lights · 23 декабря','file',size),row('wrong','Другой файл','file'))+cancel)
+ if(a==='wrong')return show('Проверка','Копия не совпадает','Выберите файл, который только что сохранили.',prime('choose','Выбрать снова','folder')+cancel)
+ if(a==='checked'){good=!lite;partial=lite;return show('Проверка',lite?'Копия без фото':'Копия проверена',lite?'В файле есть поездки. Фотографии остались только на телефоне.':'Файл читается. Поездки и фотографии совпадают с исходными.',protect?(good?prime('confirm','К подтверждению','ok'):button('confirm','Продолжить без фото'))+cancel:finish)}
+ if(a==='restore')return show('Восстановление','Выберите копию','Перед заменой покажем, что изменится на устройстве.',tile(row('full','23 декабря','file','125 городов · 70 фото'),row('less','5 ноября','file','96 городов · 43 фото'),row('noPhoto','1 октября','file','118 городов · без фото'),row('broken','Повреждённая копия','file'),row('large','Большая копия','file','168 МБ'))+cancel)
+ if(['broken','large','space'].includes(a))return show('Проверка',a==='broken'?'Файл повреждён':a==='large'?'Файл слишком большой':'Не хватает места',a==='space'?'Нет места для отмены замены. Поездки не изменены.':'Выберите другую копию. Поездки на телефоне не изменены.',(a==='space'?finish:prime('restore','Выбрать другую копию','folder')+cancel))
+ if(['full','less','noPhoto','local'].includes(a)){
+ if(n===7)return act('space')
+ kind=a;let [c,p]={full:[125,70],less:[96,43],noPhoto:[118,0],local:[116,photoCount]}[kind]
+ old={empty,good,partial,cityCount,photoCount,restored,c,p}
+ const change=(x,y)=>empty?y:x+' → '+y
+ return show('Сравнение',empty?'Вернуть поездки?':'Заменить поездки?',empty?'На этом устройстве пока нет поездок.':kind==='local'?'Фотографии не изменятся. Замену можно отменить.':kind==='noPhoto'?'В файле нет фото. После замены снимки исчезнут из приложения.':(c<cityCount?'В файле меньше городов. ':'')+'До выхода можно отменить замену.',info(['Города',change(cityCount,c),c<cityCount],['Фотографии',change(photoCount,p),p<photoCount],...(empty?[]:[['До выхода','Доступна отмена']]))+prime('apply',empty?'Восстановить':'Заменить данные','restore')+cancel)
+ }
+ if(a==='apply'){cityCount=old.c;photoCount=old.p;empty=false;good=partial=false;restored=true;return show('Восстановление','Поездки восстановлены',old.empty?'Можно вернуться к поездкам.':'После нажатия «Готово» отменить замену будет нельзя.',info(['Города',cityCount],['Фотографии',photoCount])+finish+(old.empty?'':button('undo','Отменить замену','second','restore')))}
+ if(a==='undo'){({cityCount,photoCount,empty,good,partial,restored}=old);return show('Восстановление','Всё как раньше','Вернули поездки и фото, которые были до замены.',info(['Города',cityCount],['Фотографии',photoCount])+finish)}
+ if(a==='auto')return show('Телефон и файл','Автокопии',enabled?'История поездок хранится на телефоне. Фото сохраняются в файл.':'Создание новых версий приостановлено.',info(['История','До 3 версий за 7 дней'],['Фотографии','Вне истории'])+tile(row('history','История поездок','time'),row('remind','Напоминание','bell',snooze?'Отложено':'В профиле'))+button(enabled?'pause':'resume',enabled?'Приостановить':'Включить автокопии')+back('home'))
+ if(a==='pause')return show('Автокопии','Приостановить запись?','Прежние версии останутся до конца срока хранения.',prime('paused','Приостановить','time')+back('auto'))
+ if(a==='paused'||a==='resume'){enabled=a==='resume';return act('auto')}
+ if(a==='history')return show('Автокопии','История поездок',empty?'Здесь появятся версии после добавления поездок.':'Версия хранится на этом устройстве. Фото не изменятся.',(empty?restore:tile(row('local','16 декабря · 18:20','time','116 городов')))+back('auto'))
+ if(a==='remind')return show('Профиль','Напоминание',empty?'Напомним через неделю после первой поездки.':good?'Пока нет изменений, напоминаний не будет.':snooze?'Напоминание отложено на неделю.':'Если копии 7 дней и есть изменения, у аватара появится точка.',info(['Где','Профиль → Данные'],['Последний файл',good?'Проверен':n===1||empty?'Нет файла':'16 декабря'])+(!empty&&!good?save+button('later',snooze?'Вернуть напоминание':'Напомнить через неделю'):'')+back('home'))
+ if(a==='later'){snooze=!snooze;return act('remind')}
+ if(a==='delete'&&!empty&&!good)return show('Защита поездок','Сначала сохранить копию?',partial?'В копии нет фото. Удаление нельзя отменить.':n===1?'Копии пока нет. Удаление нельзя отменить.':'Копия устарела. Удаление нельзя отменить.',stats+prime('backup','Сохранить копию','save')+button('confirm','Продолжить без новой копии')+cancel)
+ if(a==='backup'){protect=true;return act('save')}
+ if(a==='delete'||a==='confirm')return show('Подтверждение',empty?'Сбросить профиль?':'Удалить все данные?',empty?'Удалятся профиль и настройки на этом устройстве.':'Файлы в iCloud Drive и снимки в «Фото» останутся.',(empty?'':info(['Города · фото',cityCount+' · '+photoCount],['Также удалятся','Планы, места и дом'],['На устройстве','Профиль и настройки'],['История и корзина','Будут очищены'],['Внешняя копия',good?'Проверена':partial?'Без фото':n===1?'Отсутствует':'Устарела',!good]))+button('wipe',empty?'Сбросить профиль':'Удалить с устройства','destruct','trash')+cancel)
+ if(a==='wipe'&&n===8)return show('Пример сбоя','Удаление не завершено','Часть данных могла удалиться. Проверьте поездки.',prime('home','К данным','back')+button('confirm','К подтверждению'))
+ if(a==='wipe'){let was=empty;empty=true;cityCount=photoCount=0;good=partial=false;return show('Демонстрация',was?'Профиль сброшен':'Данные удалены','Это пример. Ваши поездки и файлы не изменились.',prime('reset','Повторить пример','restore')+button('home','К данным'))}
+}
+document.onclick=e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.ref!=null)return compare(+b.dataset.ref);if(b.id==='reset'||b.dataset.a==='reset')return reset();if(b.dataset.a)act(b.dataset.a)}
+scene.onchange=reset;compare(0);reset()
+</script>
